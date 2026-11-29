@@ -99,6 +99,11 @@
     font-size:clamp(16px,2vw,19px);color:var(--text-dim);max-width:600px;margin:24px 0 36px;
   }
   .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .wins{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:26px}
+  .wins .wl{font-family:'Montserrat',sans-serif;font-weight:900;font-size:14px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text)}
+  .wins .wl{flex-basis:100%}
+  .wins .pill{font-size:12px;padding:6px 12px;white-space:nowrap}
+  @media (max-width:430px){.wins .pill{font-size:10.5px;letter-spacing:0.05em;padding:6px 10px}}
   .trust{display:flex;gap:28px;margin-top:46px;flex-wrap:wrap}
   .trust .item{display:flex;flex-direction:column;gap:2px}
   .trust .num{font-family:'Montserrat',sans-serif;font-weight:900;font-size:30px;color:var(--text)}
@@ -148,6 +153,21 @@
   }
   .card-shot.fit{object-fit:contain;object-position:center;background:#0F172A}
   .card{cursor:pointer}
+  /* AI VIDEO section: showreel + video cards (plain links, outside the case viewer) */
+  .reel{border-radius:10px;overflow:hidden;border:1px solid rgba(148,163,184,0.12);border-top:2px solid var(--border-copper);box-shadow:0 6px 28px rgba(0,0,0,0.55);background:#000;margin-bottom:22px}
+  .reel video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+  .vgrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+  .vcard{
+    background:var(--surface);border:1px solid rgba(148,163,184,0.12);border-top:2px solid var(--border-copper);
+    border-radius:10px;padding:26px;box-shadow:0 6px 28px rgba(0,0,0,0.55);
+    transition:transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    display:flex;flex-direction:column;color:var(--text);text-decoration:none;
+  }
+  .vcard:hover{transform:translateY(-4px);border-top-color:var(--copper-light);box-shadow:0 16px 44px rgba(0,0,0,0.6)}
+  .vcard .card-shot{object-position:center}
+  .vcard h3{font-size:22px;font-weight:800;letter-spacing:-0.01em;margin-bottom:10px}
+  .vcard p{color:var(--text-dim);font-size:15px;flex:1}
+  .vcard .go{margin-top:18px;color:var(--copper-light);font-weight:800;font-size:14px;display:inline-flex;gap:6px;align-items:center}
   .pill.flag{background:rgba(234,88,12,0.18);color:#FB923C;border:1px solid rgba(234,88,12,0.6)}
   .pill.flag::before{content:"★";margin-right:6px;font-size:9px;vertical-align:middle}
 
@@ -286,6 +306,7 @@
 <nav>
   <div class="brand"><span class="pulse">❤</span> Dr.&nbsp;Mohamed&nbsp;<b>Mostafa</b></div>
   <div class="links">
+    <a href="#ai-video">AI Video</a>
     <a href="#projects">Projects</a>
     <a href="#lab">The lab</a>
     <a class="btn" href="#contact">Get in touch</a>
@@ -297,9 +318,15 @@
     <span class="eyebrow">Cardiologist · AI &amp; Automation Builder</span>
     <h1>AI tools that do <span class="accent">real jobs</span> in real clinics.</h1>
     <div class="hero-ar">طبيب قلب بيبني أدوات ذكاء اصطناعي شغالة فعلاً</div>
+    <div class="wins">
+      <span class="wl">2× hackathon winner</span>
+      <span class="pill flag">1st Place · Agents at Work 2026 (Untap)</span>
+      <span class="pill flag">2nd Place · OpenAI Build Week 2026</span>
+    </div>
     <p class="hero-sub">I'm a practicing cardiologist who designs, builds, and ships AI automation — bilingual, safe, and tested in actual medical practice. Not demos: real tools in daily use, and the live ones are one click away.</p>
     <div class="hero-cta">
       <a class="btn" href="#projects">See the projects →</a>
+      <a class="btn ghost" href="#ai-video">Watch the AI video reel</a>
       <a class="btn ghost" href="#pulse">Read the flagship case study</a>
     </div>
     <div class="trust">
@@ -309,6 +336,54 @@
     </div>
   </div>
 </header>
+
+<section class="section" id="ai-video">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">AI Video</span>
+      <h2>AI films, ads and characters</h2>
+      <p>Every shot below was generated with AI (Seedance and Veo), then directed, cut to music and finished by me: product films, fashion ads, a trailer, and an animated rap battle with an AI song.</p>
+      <div class="rule"></div>
+    </div>
+
+    <div class="reel reveal">
+      <video controls playsinline preload="metadata" poster="ai-reel-poster.jpg" width="1920" height="1080">
+        <source src="ai-reel.mp4" type="video/mp4" />
+      </video>
+    </div>
+
+    <div class="grid vgrid">
+      <a class="vcard reveal" href="https://www.tiktok.com/@just.dr.moh/video/7695770057225276693" target="_blank" rel="noopener">
+        <img width="1200" height="676" class="card-shot" src="aiv-rap.jpg" alt="An AI-animated robot character rapping on a stage in an Egyptian café" loading="lazy" />
+        <div class="tagrow"><span class="pill type">Characters</span><span class="pill type">AI music</span></div>
+        <h3>Claude vs ChatGPT: AI Rap Battle</h3>
+        <p>Two AI characters battle it out in an Egyptian café, on an AI-generated song (ElevenMusic) with Arabic lyrics, every line cut to the beat.</p>
+        <span class="go">Watch on TikTok ↗</span>
+      </a>
+      <a class="vcard reveal" href="https://youtu.be/CoW-QtdwgFg" target="_blank" rel="noopener">
+        <img width="1200" height="676" class="card-shot" src="aiv-nowa.jpg" alt="A doctor in a white coat greeting a woman in a warmly lit clinic office at night" loading="lazy" />
+        <div class="tagrow"><span class="pill type">Product film</span><span class="pill type">Seedance</span></div>
+        <h3>Nowa: Launch Film</h3>
+        <p>A 2:41 cinematic launch film for a clinic product. Every scene was generated with Seedance and edited into one continuous story.</p>
+        <span class="go">Watch on YouTube ↗</span>
+      </a>
+      <a class="vcard reveal" href="https://youtu.be/kzErMU828Y8" target="_blank" rel="noopener">
+        <img width="1200" height="676" class="card-shot" src="aiv-sanad.jpg" alt="A patient walking out of a quiet clinic room" loading="lazy" />
+        <div class="tagrow"><span class="pill type">Product film</span><span class="pill type">Veo</span></div>
+        <h3>Sanad: Product Film</h3>
+        <p>The story of an AI that follows up with patients after they leave the clinic, told through Veo-generated scenes.</p>
+        <span class="go">Watch on YouTube ↗</span>
+      </a>
+      <a class="vcard reveal" href="#lajument">
+        <img width="1200" height="676" class="card-shot" src="aiv-lajument.jpg" alt="Three vertical AI shots of a black mare: a close-up eye, a portrait, and a silhouette in a stone corridor" loading="lazy" />
+        <div class="tagrow"><span class="pill type">Fashion ads</span><span class="pill type">Veo · Seedance</span></div>
+        <h3>La Jument Noire: Bag Ads</h3>
+        <p>Luxury handbag ads: a black mare, a cat in a museum at night, and the bag revealed on the beat, with a score composed for the cut.</p>
+        <span class="go">See the case study →</span>
+      </a>
+    </div>
+  </div>
+</section>
 
 <section class="section" id="projects">
   <div class="wrap">
@@ -337,11 +412,12 @@
       <div class="card reveal">
         <img width="1200" height="806" class="card-shot" src="tarek-chat.jpg" alt="Tarek clinic assistant chat — bilingual Arabic and English welcome with quick-reply options" loading="lazy" />
         <div class="tagrow">
+          <span class="pill flag">1st Place · Agents at Work</span>
           <span class="pill live">Live</span>
           <span class="pill type">Chatbot</span>
         </div>
         <h3>Tarek — AI Clinic Assistant</h3>
-        <p>A bilingual AI front-desk that answers patients 24/7, gives safe medical guidance, and books appointments straight into the clinic's records — no app, no extra staff.</p>
+        <p>A bilingual AI front-desk that answers patients 24/7, gives safe medical guidance, and books appointments straight into the clinic's records — no app, no extra staff. Rebuilt as Nowa, a clinic waiting-room agent, it won 1st place of 14 teams at Agents at Work 2026.</p>
         <a class="go" href="#tarek">Read the case study →</a>
       </div>
 
