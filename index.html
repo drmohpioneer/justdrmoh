@@ -6,7 +6,7 @@
 <title>Dr. Mohamed Mostafa — Cardiologist & AI Builder</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&family=Manrope:wght@500;600;700;800&family=Montserrat:wght@800;900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;900&family=Manrope:wght@500;600;700;800&family=Montserrat:wght@800;900&display=swap" rel="stylesheet" />
 <style>
   :root{
     --bg:#0F172A;
@@ -299,23 +299,47 @@
     .chipnav .inner{padding:8px 16px}
     section[id],footer[id]{scroll-margin-top:96px}
   }
+
+  /* ---- clinic section (Arabic, RTL) ---- */
+  .rtl{direction:rtl;text-align:right;font-family:'Cairo',sans-serif}
+  .rtl .eyebrow{letter-spacing:0;text-transform:none;font-family:'Cairo',sans-serif;font-weight:800;font-size:14px}
+  .rtl h2{font-family:'Cairo',sans-serif;font-weight:900;line-height:1.35}
+  .rtl .section-head p{font-family:'Cairo',sans-serif;font-weight:600;line-height:1.9}
+  .rtl .btn{font-family:'Cairo',sans-serif;font-weight:700;font-size:15px}
+  .fixes{display:grid;grid-template-columns:1fr;gap:14px;margin-top:28px}
+  @media(min-width:640px){.fixes{grid-template-columns:1fr 1fr}}
+  @media(min-width:1000px){.fixes{grid-template-columns:repeat(4,1fr)}}
+  .fixes .fx{background:var(--surface);border:1px solid rgba(148,163,184,0.12);border-radius:14px;padding:22px 22px 20px;transition:border-color .2s,transform .2s}
+  .fixes .fx:hover{border-color:var(--border-copper);transform:translateY(-2px)}
+  .fixes .fx b{display:block;font-family:'Cairo',sans-serif;font-weight:800;font-size:17px;color:var(--text);margin-bottom:8px}
+  .fixes .fx span{display:block;font-family:'Cairo',sans-serif;font-weight:500;font-size:15px;line-height:1.85;color:var(--text-dim)}
+  .fixes .fx .n{display:inline-block;font-family:'Montserrat',sans-serif;font-weight:900;font-size:12px;color:var(--copper-light);letter-spacing:0.12em;margin-bottom:10px}
+  .start{margin-top:34px;background:rgba(194,65,12,0.08);border:1px solid rgba(234,88,12,0.28);border-radius:14px;padding:24px 26px}
+  .start p{font-family:'Cairo',sans-serif;font-weight:600;font-size:16px;line-height:1.95;color:var(--text);max-width:760px}
+  .start p b{color:var(--copper-light);font-weight:800}
+  .card .ar{font-family:'Cairo',sans-serif;direction:rtl;text-align:right;font-weight:700;font-size:15px;line-height:1.8;color:var(--text);margin:0 0 8px}
+  .clinic-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+  .wa{background:#16A34A;border-color:#22C55E;box-shadow:0 6px 24px rgba(22,163,74,0.25)}
+  .wa:hover{background:#22C55E;box-shadow:0 10px 30px rgba(22,163,74,0.38)}
+  .brand .pulse{font-size:22px;line-height:1}
 </style>
 </head>
 <body>
 
 <nav>
-  <div class="brand"><span class="pulse">❤</span> Dr.&nbsp;Mohamed&nbsp;<b>Mostafa</b></div>
+  <div class="brand"><span class="pulse">🫀</span><span>Dr. Mohamed <b>Mostafa</b></span></div>
   <div class="links">
-    <a href="#ai-video">AI Video</a>
-    <a href="#projects">Projects</a>
-    <a href="#lab">The lab</a>
+    <a href="#clinics">For clinics · للعيادات</a>
+<a href="#ai-video">AI Video</a>
+<a href="#projects">Projects</a>
+<a href="#lab">The lab</a>
     <a class="btn" href="#contact">Get in touch</a>
   </div>
 </nav>
 
 <header>
   <div class="wrap hero-inner reveal">
-    <span class="eyebrow">Cardiologist · AI &amp; Automation Builder</span>
+    <span class="eyebrow">Cardiologist · AI consultant for clinics &amp; businesses</span>
     <h1>AI tools that do <span class="accent">real jobs</span> in real clinics.</h1>
     <div class="hero-ar">طبيب قلب بيبني أدوات ذكاء اصطناعي شغالة فعلاً</div>
     <div class="wins">
@@ -325,8 +349,8 @@
     </div>
     <p class="hero-sub">I'm a practicing cardiologist who designs, builds, and ships AI automation — bilingual, safe, and tested in actual medical practice. Not demos: real tools in daily use, and the live ones are one click away.</p>
     <div class="hero-cta">
-      <a class="btn" href="#projects">See the projects →</a>
-      <a class="btn ghost" href="#ai-video">Watch the AI video reel</a>
+      <a class="btn" href="#clinics">See the clinic tools →</a>
+<a class="btn ghost" href="#ai-video">Watch the AI video reel</a>
       <a class="btn ghost" href="#pulse">Read the flagship case study</a>
     </div>
     <div class="trust">
@@ -337,6 +361,106 @@
   </div>
 </header>
 
+<section class="section" id="clinics">
+<div class="wrap">
+<div class="section-head rtl reveal">
+<span class="eyebrow">للعيادات · For clinics</span>
+<h2>أدوات ذكاء اصطناعي بتشتغل فعلاً في عيادات حقيقية</h2>
+<p>أنا طبيب قلب شغال في المستشفى، وبصمم وأبني أدوات ذكاء اصطناعي للعيادات: التواصل مع المرضى على الواتساب، تأكيد المواعيد وتغييرها، والمتابعة بعد الزيارة. كل أداة بالعربي والإنجليزي، واتجربت مع مرضى حقيقيين قبل ما توصلك.</p>
+<div class="rule"></div>
+</div>
+
+<div class="rtl">
+<div class="fixes">
+<div class="fx reveal"><span class="n">01</span><b>تأكيد المواعيد وتغييرها</b><span>رسالة قبل الميعاد فيها الدكتور والفرع والساعة. ولو الميعاد لازم يتحرك، المريض ياخد اختيارين أو تلاتة ويختار بنفسه، بدل ما يتفاجئ.</span></div>
+<div class="fx reveal"><span class="n">02</span><b>الأسئلة اللي بتتكرر طول اليوم</b><span>الأسعار، المواعيد، العنوان، التحضير قبل الزيارة. إجابة واحدة واضحة بكلام العيادة، في أي وقت، من غير ما السكرتارية تسيب اللي في إيدها.</span></div>
+<div class="fx reveal"><span class="n">03</span><b>المتابعة بعد الزيارة</b><span>اطمئنان على المريض بعد الإجراء، وتذكير بالجلسة الجاية في وقتها. المريض اللي حد سأل عليه بيرجع، وبيجيب غيره.</span></div>
+<div class="fx reveal"><span class="n">04</span><b>تقييمات جوجل</b><span>طلب التقييم من المريض المبسوط في اللحظة الصح، ورد سريع ومحترم على أي شكوى قبل ما تبقى نجمة واحدة على الملأ.</span></div>
+</div>
+<div class="start reveal">
+<p><b>بنبدأ إزاي؟</b> مكالمة قصيرة: بعرض عليك اللي لاحظته في طريقة تواصل عيادتك مع المرضى، وبتقولّي إيه اللي بيضايقك فعلاً. لو شُفنا إن فيه حاجة تستاهل، ببدأ بدراسة قصيرة على عيادتك إنت، وبعدها نبني أداة واحدة ونشوف نتيجتها قبل أي توسيع.</p>
+</div>
+<div class="clinic-cta reveal">
+<a class="btn wa" href="https://wa.me/201555998590" target="_blank" rel="noopener">كلمني على واتساب</a>
+<a class="btn ghost" href="tarek/" target="_blank" rel="noopener">جرّب مساعد العيادة «طارق» دلوقتي</a>
+</div>
+</div>
+
+<div class="section-head rtl reveal" style="margin-top:56px">
+<h2>ست أدوات اتبنت لعيادات وأطباء ومرضى حقيقيين</h2>
+<p>الأولى شغالة أونلاين دلوقتي وتقدر تجرّبها بنفسك. دوس على أي كارت تقرأ قصته كاملة: المشكلة، الحل، وإيه اللي حصل.</p>
+</div>
+<div class="grid">
+<div class="card reveal">
+        <img width="1200" height="806" class="card-shot" src="tarek-chat.jpg" alt="Tarek clinic assistant chat — bilingual Arabic and English welcome with quick-reply options" loading="lazy" />
+        <div class="tagrow">
+          <span class="pill flag">1st Place · Agents at Work</span>
+          <span class="pill live">Live</span>
+          <span class="pill type">Chatbot</span>
+        </div>
+        <h3>Tarek — AI Clinic Assistant</h3>
+<p class="ar">مساعد عيادة على الواتساب والموقع: بيرد على المرضى ٢٤ ساعة، بيجاوب أسئلتهم بأمان، وبيحجز في جدول العيادة مباشرة.</p>
+<p>A bilingual AI front-desk that answers patients 24/7, gives safe medical guidance, and books appointments straight into the clinic's records — no app, no extra staff. Rebuilt as Nowa, a clinic waiting-room agent, it won 1st place of 14 teams at Agents at Work 2026.</p>
+        <a class="go" href="#tarek">Read the case study →</a>
+      </div>
+<div class="card reveal">
+        <img width="1400" height="876" class="card-shot" src="hakeem-ui.png" alt="Hakeem medical scribe interface showing the local de-identification steps and generated note" loading="lazy" />
+        <div class="tagrow">
+          <span class="pill beta">Beta · in trial</span>
+          <span class="pill type">Workflow AI</span>
+        </div>
+        <h3>Hakeem — AI Medical Scribe</h3>
+<p class="ar">بيسمع الكشف وبيحوّله لنوت طبية مرتبة، بالعربي المصري، وبيانات المريض مش بتخرج من جهاز الدكتور.</p>
+<p>Records a spoken consultation and turns it into a clean, structured clinical note — in real Egyptian Arabic — while the patient's identity never leaves the doctor's own machine. Built for my daily clinic work first.</p>
+        <a class="go" href="#hakeem">Read the case study →</a>
+      </div>
+<div class="card reveal">
+        <img width="1200" height="806" class="card-shot" src="bedaya-app.jpg" alt="Bedaya web app — Arabic landing screen for a personalised weight-loss starting point" loading="lazy" />
+        <div class="tagrow">
+          <span class="pill live">Live</span>
+          <span class="pill type">Health Web App</span>
+        </div>
+        <h3>Bedaya — Your Starting Point</h3>
+<p class="ar">تطبيق ويب مجاني بالعربي: بيدي المريض أرقامه الحقيقية وخطة أكل مصرية في دقيقتين.</p>
+<p>A free Arabic web app that gives anyone beginning a weight-loss journey their real numbers and a plan built around the Egyptian food they actually eat — in two minutes. The medical math is locked; the AI only personalises the food.</p>
+        <a class="go" href="#bedaya">Read the case study →</a>
+      </div>
+<div class="card reveal">
+        <img width="1200" height="800" class="card-shot" src="pulse-dashboard.jpg" alt="Pulse dashboard tracking a cardiac arrest — showing rhythm, CPR cycle, shock count and the next recommended action" loading="lazy" />
+        <div class="tagrow">
+          <span class="pill flag">OpenAI Build Week Winner</span>
+          <span class="pill type">Open source</span>
+        </div>
+        <h3>Pulse — AI Teammate for Cardiac Arrest</h3>
+<p class="ar">مساعد ذكاء اصطناعي لفريق الإنعاش: بيتابع حالة الـ arrest وبيقترح الخطوة الجاية. المركز التاني في OpenAI Build Week 2026.</p>
+<p>2nd Place in Work &amp; Productivity at OpenAI Build Week 2026. Pulse listens to a resuscitation, tracks the state of the arrest, and surfaces the next action without being asked — while a deterministic engine, never the AI, holds the clinical state. Public repo, demo film, 443 tests.</p>
+        <a class="go" href="#pulse">Read the case study →</a>
+      </div>
+<div class="card reveal">
+        <img width="1600" height="685" class="card-shot fit" src="drwhisper-app.jpg" alt="Dr Whisper — copper microphone app icon above the floating dictation pill" loading="lazy" />
+        <div class="tagrow">
+          <span class="pill type">macOS app</span>
+                  </div>
+        <h3>Dr Whisper — Offline Medical Dictation</h3>
+<p class="ar">إملاء طبي على الماك شغال أوفلاين بالكامل: اضغط، اتكلم عربي أو إنجليزي، والنص يظهر في أي برنامج.</p>
+<p>Hold a key, speak Arabic or English, and clean text lands in any app. The speech model runs entirely on the machine — nothing you say ever leaves the computer, which is the only privacy model medical dictation should accept.</p>
+        <a class="go" href="#drwhisper">Read the case study →</a>
+      </div>
+<div class="card reveal">
+        <img width="1600" height="1000" class="card-shot" src="chd-hub.jpg" alt="CHD Revision hub — interactive fetal circulation lesson with a clickable shunt diagram" loading="lazy" />
+        <div class="tagrow">
+          <span class="pill live">Live</span>
+          <span class="pill type">Medical education</span>
+        </div>
+        <h3>EPS &amp; CHD Hubs — Interactive Cardiology Revision</h3>
+<p class="ar">موقعين مجانيين لمراجعة القلب بالرسوم المتحركة، اتبنوا لامتحان حقيقي واتسابوا أونلاين للزملا.</p>
+<p>Two live web hubs that turn the hardest cardiology modules into diagrams you click and watch move. 15 animated lessons, a 106-question mock exam, and print-ready study books — built in days for a real exam, left online free for colleagues.</p>
+        <a class="go" href="#studyhubs">Read the case study →</a>
+      </div>
+
+</div>
+</div>
+</section>
 <section class="section" id="ai-video">
   <div class="wrap">
     <div class="section-head reveal">
@@ -390,58 +514,13 @@
     <div class="section-head reveal">
       <span class="eyebrow">Portfolio</span>
       <h2>Projects that earn their keep</h2>
-      <p>Ten real builds, each doing a real job every day — for patients, for clients, or for me. Products and client work first; below them, the lab they came from.</p>
+      <p>Beyond the clinic: client work and the lab the tools came from. Ten real builds in all, each doing a real job every day.</p>
       <p class="viewer-hint" style="padding:0;margin-top:14px"><span class="dot">●</span>&nbsp; Click any card to open its full case study below — press Esc or ✕ to close it.</p>
       <div class="rule"></div>
     </div>
 
-    <div class="group-label reveal" style="margin-top:0"><span class="t">Products &amp; client work</span><span class="line"></span></div>
+    <div class="group-label reveal" style="margin-top:0"><span class="t">Business &amp; client work</span><span class="line"></span></div>
     <div class="grid">
-
-      <div class="card reveal">
-        <img width="1200" height="800" class="card-shot" src="pulse-dashboard.jpg" alt="Pulse dashboard tracking a cardiac arrest — showing rhythm, CPR cycle, shock count and the next recommended action" loading="lazy" />
-        <div class="tagrow">
-          <span class="pill flag">OpenAI Build Week Winner</span>
-          <span class="pill type">Open source</span>
-        </div>
-        <h3>Pulse — AI Teammate for Cardiac Arrest</h3>
-        <p>2nd Place in Work &amp; Productivity at OpenAI Build Week 2026. Pulse listens to a resuscitation, tracks the state of the arrest, and surfaces the next action without being asked — while a deterministic engine, never the AI, holds the clinical state. Public repo, demo film, 443 tests.</p>
-        <a class="go" href="#pulse">Read the case study →</a>
-      </div>
-
-      <div class="card reveal">
-        <img width="1200" height="806" class="card-shot" src="tarek-chat.jpg" alt="Tarek clinic assistant chat — bilingual Arabic and English welcome with quick-reply options" loading="lazy" />
-        <div class="tagrow">
-          <span class="pill flag">1st Place · Agents at Work</span>
-          <span class="pill live">Live</span>
-          <span class="pill type">Chatbot</span>
-        </div>
-        <h3>Tarek — AI Clinic Assistant</h3>
-        <p>A bilingual AI front-desk that answers patients 24/7, gives safe medical guidance, and books appointments straight into the clinic's records — no app, no extra staff. Rebuilt as Nowa, a clinic waiting-room agent, it won 1st place of 14 teams at Agents at Work 2026.</p>
-        <a class="go" href="#tarek">Read the case study →</a>
-      </div>
-
-      <div class="card reveal">
-        <img width="1400" height="876" class="card-shot" src="hakeem-ui.png" alt="Hakeem medical scribe interface showing the local de-identification steps and generated note" loading="lazy" />
-        <div class="tagrow">
-          <span class="pill beta">Beta · in trial</span>
-          <span class="pill type">Workflow AI</span>
-        </div>
-        <h3>Hakeem — AI Medical Scribe</h3>
-        <p>Records a spoken consultation and turns it into a clean, structured clinical note — in real Egyptian Arabic — while the patient's identity never leaves the doctor's own machine. Built for my daily clinic work first.</p>
-        <a class="go" href="#hakeem">Read the case study →</a>
-      </div>
-
-      <div class="card reveal">
-        <img width="1200" height="806" class="card-shot" src="bedaya-app.jpg" alt="Bedaya web app — Arabic landing screen for a personalised weight-loss starting point" loading="lazy" />
-        <div class="tagrow">
-          <span class="pill live">Live</span>
-          <span class="pill type">Health Web App</span>
-        </div>
-        <h3>Bedaya — Your Starting Point</h3>
-        <p>A free Arabic web app that gives anyone beginning a weight-loss journey their real numbers and a plan built around the Egyptian food they actually eat — in two minutes. The medical math is locked; the AI only personalises the food.</p>
-        <a class="go" href="#bedaya">Read the case study →</a>
-      </div>
 
       <div class="card reveal">
         <img width="2880" height="1800" class="card-shot" src="lajument-store.jpg" alt="La Jument Noire storefront hero, a black horse in golden light above the brand name" loading="lazy" />
@@ -454,18 +533,7 @@
         <a class="go" href="#lajument">Read the case study →</a>
       </div>
 
-      <div class="card reveal">
-        <img width="1600" height="1000" class="card-shot" src="chd-hub.jpg" alt="CHD Revision hub — interactive fetal circulation lesson with a clickable shunt diagram" loading="lazy" />
-        <div class="tagrow">
-          <span class="pill live">Live</span>
-          <span class="pill type">Medical education</span>
-        </div>
-        <h3>EPS &amp; CHD Hubs — Interactive Cardiology Revision</h3>
-        <p>Two live web hubs that turn the hardest cardiology modules into diagrams you click and watch move. 15 animated lessons, a 106-question mock exam, and print-ready study books — built in days for a real exam, left online free for colleagues.</p>
-        <a class="go" href="#studyhubs">Read the case study →</a>
       </div>
-
-    </div>
 
     <div class="group-label reveal" id="lab"><span class="t">The lab · built for myself, used daily</span><span class="line"></span></div>
     <p class="group-note reveal">The best way to judge what I'd build for you is what I build when the client is me: the tools that run my videos, my Mac, my money and my clinic notes every single day. None were built to be sold. All of them had to actually work.</p>
@@ -504,34 +572,23 @@
         <a class="go" href="#falcon">Read the case study →</a>
       </div>
 
-      <div class="card reveal">
-        <img width="1600" height="685" class="card-shot fit" src="drwhisper-app.jpg" alt="Dr Whisper — copper microphone app icon above the floating dictation pill" loading="lazy" />
-        <div class="tagrow">
-          <span class="pill type">macOS app</span>
-          <span class="pill lab">The lab</span>
-        </div>
-        <h3>Dr Whisper — Offline Medical Dictation</h3>
-        <p>Hold a key, speak Arabic or English, and clean text lands in any app. The speech model runs entirely on the machine — nothing you say ever leaves the computer, which is the only privacy model medical dictation should accept.</p>
-        <a class="go" href="#drwhisper">Read the case study →</a>
       </div>
-
-    </div>
   </div>
 </section>
 
 <div class="chipnav" id="chipnav">
-  <div class="inner">
-    <a href="#pulse">Pulse</a>
-    <a href="#tarek">Tarek</a>
-    <a href="#hakeem">Hakeem</a>
-    <a href="#bedaya">Bedaya</a>
-    <a href="#lajument">La Jument</a>
-    <a href="#studyhubs">Study Hubs</a>
-    <a href="#hyperframes">Hyperframes</a>
-    <a href="#jarvis">Jarvis</a>
-    <a href="#falcon">Falcon</a>
-    <a href="#drwhisper">Dr Whisper</a>
-  </div>
+<div class="inner">
+<a href="#tarek">Tarek</a>
+<a href="#hakeem">Hakeem</a>
+<a href="#bedaya">Bedaya</a>
+<a href="#pulse">Pulse</a>
+<a href="#drwhisper">Dr Whisper</a>
+<a href="#studyhubs">Study Hubs</a>
+<a href="#lajument">La Jument</a>
+<a href="#hyperframes">Hyperframes</a>
+<a href="#jarvis">Jarvis</a>
+<a href="#falcon">Falcon</a>
+</div>
 </div>
 
 <div id="case-viewer">
@@ -1110,7 +1167,8 @@
     <h2>Need an AI tool that does a real job?</h2>
     <p>I build bilingual, secure AI automation for clinics and healthcare businesses — and I understand the medicine. Tell me what's eating your team's time.</p>
     <div class="foot-links">
-      <a class="btn" href="mailto:drmoh.pioneer@gmail.com">Email me →</a>
+      <a class="btn wa" href="https://wa.me/201555998590" target="_blank" rel="noopener">WhatsApp · 01555998590</a>
+<a class="btn ghost" href="mailto:drmoh.pioneer@gmail.com">Email me →</a>
       <a class="btn ghost" href="https://www.linkedin.com/in/dr-mohamed-mostafa" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn ghost" href="https://www.tiktok.com/@just.dr.moh" target="_blank" rel="noopener">TikTok</a>
       <a class="btn ghost" href="https://www.youtube.com/@just.dr.mohamed" target="_blank" rel="noopener">YouTube</a>
