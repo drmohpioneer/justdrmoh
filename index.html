@@ -322,6 +322,15 @@
   .wa{background:#16A34A;border-color:#22C55E;box-shadow:0 6px 24px rgba(22,163,74,0.25)}
   .wa:hover{background:#22C55E;box-shadow:0 10px 30px rgba(22,163,74,0.38)}
   .brand .pulse{font-size:22px;line-height:1}
+
+  .fixes.steps .fx .n{font-family:'Cairo',sans-serif;font-size:14px;letter-spacing:0}
+  .cases-seen{margin-top:34px}
+  .cases-seen h3{font-family:'Cairo',sans-serif;font-weight:800;font-size:20px;margin-bottom:14px}
+  .seen{display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:760px){.seen{grid-template-columns:1fr 1fr}}
+  .seen .s{background:rgba(194,65,12,0.07);border:1px solid rgba(234,88,12,0.22);border-radius:12px;padding:16px 18px;font-family:'Cairo',sans-serif;font-weight:500;font-size:15px;line-height:1.9;color:var(--text-dim)}
+  .seen .s b{color:var(--text);font-weight:800}
+  .seen .s em{font-style:normal;color:var(--copper-light);font-weight:800}
 </style>
 </head>
 <body>
@@ -329,10 +338,10 @@
 <nav>
   <div class="brand"><span class="pulse">🫀</span><span>Dr. Mohamed <b>Mostafa</b></span></div>
   <div class="links">
-    <a href="#clinics">For clinics · للعيادات</a>
-<a href="#ai-video">AI Video</a>
+    <a href="#clinics">Consulting · استشارات</a>
 <a href="#projects">Projects</a>
 <a href="#lab">The lab</a>
+<a href="#ai-video">AI Video</a>
     <a class="btn" href="#contact">Get in touch</a>
   </div>
 </nav>
@@ -349,7 +358,7 @@
     </div>
     <p class="hero-sub">I'm a practicing cardiologist who designs, builds, and ships AI automation — bilingual, safe, and tested in actual medical practice. Not demos: real tools in daily use, and the live ones are one click away.</p>
     <div class="hero-cta">
-      <a class="btn" href="#clinics">See the clinic tools →</a>
+      <a class="btn" href="#clinics">AI consulting · استشارات →</a>
 <a class="btn ghost" href="#ai-video">Watch the AI video reel</a>
       <a class="btn ghost" href="#pulse">Read the flagship case study</a>
     </div>
@@ -364,22 +373,29 @@
 <section class="section" id="clinics">
 <div class="wrap">
 <div class="section-head rtl reveal">
-<span class="eyebrow">للعيادات · For clinics</span>
-<h2>أدوات ذكاء اصطناعي بتشتغل فعلاً في عيادات حقيقية</h2>
-<p>أنا طبيب قلب شغال في المستشفى، وبصمم وأبني أدوات ذكاء اصطناعي للعيادات: التواصل مع المرضى على الواتساب، تأكيد المواعيد وتغييرها، والمتابعة بعد الزيارة. كل أداة بالعربي والإنجليزي، واتجربت مع مرضى حقيقيين قبل ما توصلك.</p>
+<span class="eyebrow">استشارات ذكاء اصطناعي · AI consulting</span>
+<h2>استشارات ذكاء اصطناعي للبيزنس، وللعيادات بشكل خاص</h2>
+<p>مش بأبيع أداة جاهزة. بأدخل على شغلك زي ما هو: إزاي بتتواصل مع عملائك، فين بيضيع الوقت، وفين بتضيع فرص. أحدد حاجة واحدة لو اتظبطت هتفرق، نتفق عليها، وأبنيها أنا بنفسي ونقيس نتيجتها. ولأني طبيب شغال في المستشفى، العيادات هي المكان اللي بفهمه من جوه.</p>
 <div class="rule"></div>
 </div>
 
 <div class="rtl">
-<div class="fixes">
-<div class="fx reveal"><span class="n">01</span><b>تأكيد المواعيد وتغييرها</b><span>رسالة قبل الميعاد فيها الدكتور والفرع والساعة. ولو الميعاد لازم يتحرك، المريض ياخد اختيارين أو تلاتة ويختار بنفسه، بدل ما يتفاجئ.</span></div>
-<div class="fx reveal"><span class="n">02</span><b>الأسئلة اللي بتتكرر طول اليوم</b><span>الأسعار، المواعيد، العنوان، التحضير قبل الزيارة. إجابة واحدة واضحة بكلام العيادة، في أي وقت، من غير ما السكرتارية تسيب اللي في إيدها.</span></div>
-<div class="fx reveal"><span class="n">03</span><b>المتابعة بعد الزيارة</b><span>اطمئنان على المريض بعد الإجراء، وتذكير بالجلسة الجاية في وقتها. المريض اللي حد سأل عليه بيرجع، وبيجيب غيره.</span></div>
-<div class="fx reveal"><span class="n">04</span><b>تقييمات جوجل</b><span>طلب التقييم من المريض المبسوط في اللحظة الصح، ورد سريع ومحترم على أي شكوى قبل ما تبقى نجمة واحدة على الملأ.</span></div>
+<div class="fixes steps">
+<div class="fx reveal"><span class="n">١ · أشوف</span><b>تواصلك مع عملائك زي ما هو</b><span>أقرأ تقييماتكم على جوجل، وطريقة الرد على الواتساب والتليفون، وإزاي الحجز بيمشي من أول رسالة لحد ما العميل يوصل.</span></div>
+<div class="fx reveal"><span class="n">٢ · أحدد</span><b>فين المشكلة بالظبط، وبتكلّف إيه</b><span>ورقة قصيرة: المشكلة الواحدة اللي بتضيّع أكتر وقت أو أكتر عملاء، وأبسط حل ليها. من غير كلام عام.</span></div>
+<div class="fx reveal"><span class="n">٣ · نحل ونقيس</span><b>أداة واحدة على شغلك الحقيقي</b><span>أبنيها بنفسي على الواتساب والصفحات اللي عندكم بالفعل، تتجرب مع عملاء حقيقيين، ونشوف الرقم قبل وبعد قبل أي توسيع.</span></div>
 </div>
-<div class="start reveal">
-<p><b>بنبدأ إزاي؟</b> مكالمة قصيرة: بعرض عليك اللي لاحظته في طريقة تواصل عيادتك مع المرضى، وبتقولّي إيه اللي بيضايقك فعلاً. لو شُفنا إن فيه حاجة تستاهل، ببدأ بدراسة قصيرة على عيادتك إنت، وبعدها نبني أداة واحدة ونشوف نتيجتها قبل أي توسيع.</p>
+
+<div class="cases-seen reveal">
+<h3>أمثلة من مشاكل شفتها الأسبوع ده</h3>
+<div class="seen">
+<div class="s"><b>عيادة أسنان:</b> المريض حجز على أساس دكتور معين، ولقى دكتور تاني يوم الميعاد. <em>الحل:</em> رسالة تأكيد قبل الميعاد فيها الدكتور والفرع والساعة، بتتبعت لوحدها من الحجز.</div>
+<div class="s"><b>مركز أسنان:</b> العيادة حرّكت ميعاد، والمريض حس إن محدش سأله يناسبه إمتى. <em>الحل:</em> لما الميعاد لازم يتحرك، المريض ياخد اختيارين أو تلاتة على الواتساب ويختار بنفسه.</div>
+<div class="s"><b>مركز تاني:</b> مريض اتصل يسأل عن سعر، واتقاله «ممنوع نقول أسعار في التليفون». <em>الحل:</em> إجابة واحدة واضحة بأسلوب المركز، على الواتساب، في أي وقت.</div>
+<div class="s"><b>بيزنس بعيد عن الطب:</b> بيت منتجات جلد في القاهرة كان بيكتب كل طلب بإيده. <em>الحل:</em> متجر بيشتغل لوحده: الطلب بيوصل مكتوب وجاهز، والكتالوج بيحدّث نفسه.</div>
 </div>
+</div>
+
 <div class="clinic-cta reveal">
 <a class="btn wa" href="https://wa.me/201555998590" target="_blank" rel="noopener">كلمني على واتساب</a>
 <a class="btn ghost" href="tarek/" target="_blank" rel="noopener">جرّب مساعد العيادة «طارق» دلوقتي</a>
@@ -387,16 +403,28 @@
 </div>
 
 <div class="section-head rtl reveal" style="margin-top:56px">
-<h2>ست أدوات اتبنت لعيادات وأطباء ومرضى حقيقيين</h2>
-<p>الأولى شغالة أونلاين دلوقتي وتقدر تجرّبها بنفسك. دوس على أي كارت تقرأ قصته كاملة: المشكلة، الحل، وإيه اللي حصل.</p>
+<h2>أدوات بنيتها بنفسي لعيادات وأطباء ومرضى حقيقيين</h2>
+<p>الأولانيين شغالين أونلاين دلوقتي وتقدر تجرّبهم بنفسك. دوس على أي كارت تقرأ قصته كاملة: المشكلة، الحل، وإيه اللي حصل.</p>
 </div>
 <div class="grid">
 <div class="card reveal">
+<img width="1600" height="934" class="card-shot" src="nowa-live.jpg" alt="Nowa live evening: the clinic clock, the patient in the room, the queue and the leave-now messages" loading="lazy" />
+<div class="tagrow">
+<span class="pill flag">1st Place · Agents at Work 2026</span>
+<span class="pill live">Live</span>
+<span class="pill type">Waiting-room agent</span>
+</div>
+<h3>Nowa — Know When to Leave Home</h3>
+<p class="ar">مساعد لغرفة الانتظار: بيقول لكل مريض يتحرك من بيته إمتى بالظبط، فمحدش يقعد ساعات مستني دكتور اتأخر. المركز الأول من ١٤ فريق في Agents at Work 2026.</p>
+<p>A waiting-room agent for private clinics in Egypt. Patients book in Arabic, English or Franco; on clinic night the doctor taps twice and every patient gets one message, "leave now", timed from the doctor's drive and the pace of the queue. 1st place of 14 teams at Agents at Work 2026.</p>
+<a class="go" href="#nowa">Read the case study →</a>
+</div>
+
+<div class="card reveal">
         <img width="1200" height="806" class="card-shot" src="tarek-chat.jpg" alt="Tarek clinic assistant chat — bilingual Arabic and English welcome with quick-reply options" loading="lazy" />
         <div class="tagrow">
-          <span class="pill flag">1st Place · Agents at Work</span>
           <span class="pill live">Live</span>
-          <span class="pill type">Chatbot</span>
+<span class="pill type">Chatbot</span>
         </div>
         <h3>Tarek — AI Clinic Assistant</h3>
 <p class="ar">مساعد عيادة على الواتساب والموقع: بيرد على المرضى ٢٤ ساعة، بيجاوب أسئلتهم بأمان، وبيحجز في جدول العيادة مباشرة.</p>
@@ -446,21 +474,88 @@
 <p>Hold a key, speak Arabic or English, and clean text lands in any app. The speech model runs entirely on the machine — nothing you say ever leaves the computer, which is the only privacy model medical dictation should accept.</p>
         <a class="go" href="#drwhisper">Read the case study →</a>
       </div>
+</div>
+</div>
+</section>
+
+<section class="section" id="projects">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Portfolio</span>
+      <h2>Projects that earn their keep</h2>
+      <p>Beyond the clinic: client work and the lab the tools came from. Ten real builds in all, each doing a real job every day.</p>
+      <p class="viewer-hint" style="padding:0;margin-top:14px"><span class="dot">●</span>&nbsp; Click any card to open its full case study below — press Esc or ✕ to close it.</p>
+      <div class="rule"></div>
+    </div>
+
+    <div class="group-label reveal" style="margin-top:0"><span class="t">Business &amp; client work</span><span class="line"></span></div>
+    <div class="grid">
+
+      <div class="card reveal">
+        <img width="2880" height="1800" class="card-shot" src="lajument-store.jpg" alt="La Jument Noire storefront hero, a black horse in golden light above the brand name" loading="lazy" />
+        <div class="tagrow">
+          <span class="pill live">Live</span>
+          <span class="pill type">E-commerce</span>
+        </div>
+        <h3>La Jument Noire — A Premium Store That Runs Itself</h3>
+        <p>A complete bilingual storefront for a handmade leather house in Cairo, built to feel like the leather it sells. Every piece has its own page, orders arrive pre-written, and the catalogue, sitemap and ads feed keep themselves current. Built end to end, hardened, handed over in full.</p>
+        <a class="go" href="#lajument">Read the case study →</a>
+      </div>
+
+      </div>
+
+    <div class="group-label reveal" id="lab"><span class="t">The lab · built for myself, used daily</span><span class="line"></span></div>
+    <p class="group-note reveal">The best way to judge what I'd build for you is what I build when the client is me: the tools that run my videos, my Mac, my money and my clinic notes every single day. None were built to be sold. All of them had to actually work.</p>
+    <div class="grid">
 <div class="card reveal">
         <img width="1600" height="1000" class="card-shot" src="chd-hub.jpg" alt="CHD Revision hub — interactive fetal circulation lesson with a clickable shunt diagram" loading="lazy" />
         <div class="tagrow">
           <span class="pill live">Live</span>
           <span class="pill type">Medical education</span>
+<span class="pill lab">The lab</span>
         </div>
         <h3>EPS &amp; CHD Hubs — Interactive Cardiology Revision</h3>
-<p class="ar">موقعين مجانيين لمراجعة القلب بالرسوم المتحركة، اتبنوا لامتحان حقيقي واتسابوا أونلاين للزملا.</p>
 <p>Two live web hubs that turn the hardest cardiology modules into diagrams you click and watch move. 15 animated lessons, a 106-question mock exam, and print-ready study books — built in days for a real exam, left online free for colleagues.</p>
         <a class="go" href="#studyhubs">Read the case study →</a>
       </div>
 
-</div>
-</div>
+      <div class="card reveal">
+        <img width="2024" height="900" class="card-shot" src="hyperframes-reel.jpg" alt="Four vertical frames from videos rendered by the Hyperframes engine — product ads and Arabic motion graphics" loading="lazy" />
+        <div class="tagrow">
+          <span class="pill type">Video engine</span>
+          <span class="pill lab">The lab</span>
+        </div>
+        <h3>Hyperframes — Video as Code</h3>
+        <p>A motion-graphics engine where a video is written in HTML, CSS and JavaScript and rendered frame-perfect to 4K. The music is analyzed first, so every cut and movement lands on the beat. Powers my channel and paid client ads.</p>
+        <a class="go" href="#hyperframes">Read the case study →</a>
+      </div>
+
+      <div class="card reveal">
+        <img width="1600" height="1000" class="card-shot" src="jarvis-hud.jpg" alt="Jarvis voice HUD — a glowing particle orb speaking, with a greeting message on screen" loading="lazy" />
+        <div class="tagrow">
+          <span class="pill type">Voice assistant</span>
+          <span class="pill lab">The lab</span>
+        </div>
+        <h3>Jarvis — Voice Command Center</h3>
+        <p>A bilingual voice assistant for my Mac and phone: about two seconds to a spoken answer, finds and sends real files, and follows me anywhere over a private encrypted network. English in, Egyptian Arabic in — it answers either way.</p>
+        <a class="go" href="#jarvis">Read the case study →</a>
+      </div>
+
+      <div class="card reveal">
+        <img width="1600" height="605" class="card-shot fit" src="falcon-system.jpg" alt="Falcon system diagram — disclosure watcher, structured read, halal gate, rules engine, Telegram card" loading="lazy" />
+        <div class="tagrow">
+          <span class="pill type">Research system</span>
+          <span class="pill lab">The lab</span>
+        </div>
+        <h3>Falcon — Halal Trading Research</h3>
+        <p>A system I trust with my own money because it argues back: it reads the exchange's official filings every day, screens every stock by Shariah ratios computed from primary statements, and kills any strategy that can't survive three independent reviews.</p>
+        <a class="go" href="#falcon">Read the case study →</a>
+      </div>
+
+      </div>
+  </div>
 </section>
+
 <section class="section" id="ai-video">
   <div class="wrap">
     <div class="section-head reveal">
@@ -509,75 +604,9 @@
   </div>
 </section>
 
-<section class="section" id="projects">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">Portfolio</span>
-      <h2>Projects that earn their keep</h2>
-      <p>Beyond the clinic: client work and the lab the tools came from. Ten real builds in all, each doing a real job every day.</p>
-      <p class="viewer-hint" style="padding:0;margin-top:14px"><span class="dot">●</span>&nbsp; Click any card to open its full case study below — press Esc or ✕ to close it.</p>
-      <div class="rule"></div>
-    </div>
-
-    <div class="group-label reveal" style="margin-top:0"><span class="t">Business &amp; client work</span><span class="line"></span></div>
-    <div class="grid">
-
-      <div class="card reveal">
-        <img width="2880" height="1800" class="card-shot" src="lajument-store.jpg" alt="La Jument Noire storefront hero, a black horse in golden light above the brand name" loading="lazy" />
-        <div class="tagrow">
-          <span class="pill live">Live</span>
-          <span class="pill type">E-commerce</span>
-        </div>
-        <h3>La Jument Noire — A Premium Store That Runs Itself</h3>
-        <p>A complete bilingual storefront for a handmade leather house in Cairo, built to feel like the leather it sells. Every piece has its own page, orders arrive pre-written, and the catalogue, sitemap and ads feed keep themselves current. Built end to end, hardened, handed over in full.</p>
-        <a class="go" href="#lajument">Read the case study →</a>
-      </div>
-
-      </div>
-
-    <div class="group-label reveal" id="lab"><span class="t">The lab · built for myself, used daily</span><span class="line"></span></div>
-    <p class="group-note reveal">The best way to judge what I'd build for you is what I build when the client is me: the tools that run my videos, my Mac, my money and my clinic notes every single day. None were built to be sold. All of them had to actually work.</p>
-    <div class="grid">
-
-      <div class="card reveal">
-        <img width="2024" height="900" class="card-shot" src="hyperframes-reel.jpg" alt="Four vertical frames from videos rendered by the Hyperframes engine — product ads and Arabic motion graphics" loading="lazy" />
-        <div class="tagrow">
-          <span class="pill type">Video engine</span>
-          <span class="pill lab">The lab</span>
-        </div>
-        <h3>Hyperframes — Video as Code</h3>
-        <p>A motion-graphics engine where a video is written in HTML, CSS and JavaScript and rendered frame-perfect to 4K. The music is analyzed first, so every cut and movement lands on the beat. Powers my channel and paid client ads.</p>
-        <a class="go" href="#hyperframes">Read the case study →</a>
-      </div>
-
-      <div class="card reveal">
-        <img width="1600" height="1000" class="card-shot" src="jarvis-hud.jpg" alt="Jarvis voice HUD — a glowing particle orb speaking, with a greeting message on screen" loading="lazy" />
-        <div class="tagrow">
-          <span class="pill type">Voice assistant</span>
-          <span class="pill lab">The lab</span>
-        </div>
-        <h3>Jarvis — Voice Command Center</h3>
-        <p>A bilingual voice assistant for my Mac and phone: about two seconds to a spoken answer, finds and sends real files, and follows me anywhere over a private encrypted network. English in, Egyptian Arabic in — it answers either way.</p>
-        <a class="go" href="#jarvis">Read the case study →</a>
-      </div>
-
-      <div class="card reveal">
-        <img width="1600" height="605" class="card-shot fit" src="falcon-system.jpg" alt="Falcon system diagram — disclosure watcher, structured read, halal gate, rules engine, Telegram card" loading="lazy" />
-        <div class="tagrow">
-          <span class="pill type">Research system</span>
-          <span class="pill lab">The lab</span>
-        </div>
-        <h3>Falcon — Halal Trading Research</h3>
-        <p>A system I trust with my own money because it argues back: it reads the exchange's official filings every day, screens every stock by Shariah ratios computed from primary statements, and kills any strategy that can't survive three independent reviews.</p>
-        <a class="go" href="#falcon">Read the case study →</a>
-      </div>
-
-      </div>
-  </div>
-</section>
-
 <div class="chipnav" id="chipnav">
 <div class="inner">
+<a href="#nowa">Nowa</a>
 <a href="#tarek">Tarek</a>
 <a href="#hakeem">Hakeem</a>
 <a href="#bedaya">Bedaya</a>
@@ -592,6 +621,70 @@
 </div>
 
 <div id="case-viewer">
+<section class="case" id="nowa">
+  <div class="wrap">
+    <div class="case-hero reveal">
+      <button class="case-close" aria-label="Close case study">✕</button>
+      <div class="tagrow">
+        <span class="pill flag">1st Place · Agents at Work 2026 (Untap)</span>
+        <span class="pill live">Live</span>
+        <span class="pill type">Waiting-room agent</span>
+      </div>
+      <h2>Nowa — know when to leave home</h2>
+      <div class="ar">نوى — اعرف تتحرك من البيت إمتى</div>
+      <p class="lead">In a private clinic in Egypt every patient is told the same time, then the doctor is held up at the hospital and the room fills with people who are already unwell. Nowa tells each patient the minute to leave home, so they arrive just before their turn. It won 1st place of 14 teams at Agents at Work 2026.</p>
+      <div class="case-cta">
+        <a class="btn" href="https://nowa-bche.onrender.com" target="_blank" rel="noopener">Open the live demo →</a>
+        <a class="btn ghost" href="https://youtu.be/CoW-QtdwgFg" target="_blank" rel="noopener">Watch the film (2:41)</a>
+        <a class="btn ghost" href="https://github.com/drmohpioneer/nowa" target="_blank" rel="noopener">Public repo</a>
+      </div>
+      <div class="note"><span class="dot">⏳</span> Press "See Nowa working" on the live page: a fictional clinic evening runs through the real engine, no sign-up.</div>
+    </div>
+
+    <div class="case-block reveal">
+      <span class="eyebrow">The problem</span>
+      <h4>The wait nobody can predict</h4>
+      <p>I asked colleagues who run private clinics in Cairo and Sharqia: 83% start late, by 15 to 60 minutes. Their patients wait 45 minutes at the median and 66 on average, and in a third of the clinics the wait passes an hour. The secretary answers the same question all evening and cannot answer it, because nobody knows when the doctor will arrive or how fast the queue will move.</p>
+    </div>
+
+    <div class="case-block reveal">
+      <span class="eyebrow">The solution</span>
+      <h4>Two taps by the doctor, one message per patient</h4>
+      <p>Patients book through the clinic's chat link in Arabic, English or Franco: every booking is a day, a queue number and an expected time. On clinic night the doctor taps "on my way" when leaving the hospital and "who comes in" after each visit. From the doctor's drive, the pace of the queue and each patient's own travel time, Nowa sends every patient one message, "leave now", so they arrive just before their turn. A freed place goes to the waiting list at once, and the evening closes with a report: who came, who did not, the average visit and the average wait.</p>
+      <div class="feat">
+        <div class="f"><b><span class="ck">✓</span>Books, moves and cancels</b><span>For the patient or for someone else, with one private link to change the day.</span></div>
+        <div class="f"><b><span class="ck">✓</span>Emergencies first</b><span>A dangerous symptom gets a fixed "call 123" reply and booking stops. This check runs before anything else.</span></div>
+        <div class="f"><b><span class="ck">✓</span>Health answers from approved sources only</b><span>NHS, MedlinePlus, NHLBI, CDC, each shown with its source. The rest goes to the doctor.</span></div>
+        <div class="f"><b><span class="ck">✓</span>Learns the clinic</b><span>Visit length, how late the evening starts and who tends not to show, from each closed night.</span></div>
+        <div class="f"><b><span class="ck">✓</span>Any place in Greater Cairo</b><span>72 districts with Arabic, English and Franco spellings and typo tolerance.</span></div>
+        <div class="f"><b><span class="ck">✓</span>Fails safely</b><span>If the AI provider is down, booking by buttons and the timing engine never need a model.</span></div>
+      </div>
+      <img width="1600" height="934" class="scribe-shot" src="nowa-live.jpg" alt="The live evening in Nowa: clinic clock, the patient in the room, next up, the queue of 18 bookings and the leave-now messages" loading="lazy" />
+    </div>
+
+    <div class="case-block reveal">
+      <span class="eyebrow">The one rule</span>
+      <h4>The AI talks, code decides</h4>
+      <p>The model must answer in a strict schema and has no tools: it produces candidates only. Code alone books, times, sends and locks, so a booking is never invented and an expected time only moves later, never earlier. On a simulated full evening of 30 patients the median wait drops from 229 minutes to 26 (300 simulated evenings, assumed inputs). Nowa has not served a real clinic yet; the first pilot is the next step, and the survey is the measurement so far.</p>
+      <div class="stack">
+        <span class="chip">Python · deterministic core engine</span>
+        <span class="chip">Gemini · structured output, no tools</span>
+        <span class="chip">Postgres · Render · Frankfurt</span>
+        <span class="chip">1,968 tests, offline</span>
+      </div>
+    </div>
+
+    <div class="builtby reveal">
+      <span class="ico">🩺</span>
+      <p>Built by a <b>cardiologist who knows these evenings from the inside</b>: the triage rules, the "call 123" lock and the message wording came from the clinic floor, not from a product spec.</p>
+    </div>
+
+    <div class="case-cta reveal">
+      <a class="btn" href="https://nowa-bche.onrender.com" target="_blank" rel="noopener">See Nowa working →</a>
+      <a class="btn ghost" href="#contact">Want this for your clinic?</a>
+    </div>
+  </div>
+</section>
 <section class="case" id="pulse">
   <div class="wrap">
     <div class="case-hero reveal">
