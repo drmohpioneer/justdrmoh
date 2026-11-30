@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>د. محمد مصطفى — ذكاء اصطناعي للعيادات</title>
+<meta name="description" content="طبيب قلب بيبني أدوات ذكاء اصطناعي للعيادات: تأكيد المواعيد، الرد على المرضى، المتابعة بعد الزيارة. شغالة فعلاً، بالعربي والإنجليزي." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;900&family=Manrope:wght@500;600;700;800&family=Montserrat:wght@800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0F172A;
+    --bg-deep:#080C14;
+    --surface:rgba(10,14,26,0.87);
+    --copper:#C2410C;
+    --copper-light:#EA580C;
+    --text:#F8FAFC;
+    --text-dim:#94A3B8;
+    --success:#16A34A;
+    --border-copper:rgba(234,88,12,0.45);
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Manrope',sans-serif;
+    font-weight:500;
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* premium grid-depth canvas + copper floor glow (from the just.dr.moh design system) */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-2;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 0%, rgba(194,65,12,0.10), transparent 60%),
+      radial-gradient(ellipse 70% 60% at 50% 110%, rgba(194,65,12,0.12), transparent 65%),
+      var(--bg);
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(234,88,12,0.05) 0 1px, transparent 1px 96px),
+      repeating-linear-gradient(90deg, rgba(148,163,184,0.04) 0 1px, transparent 1px 96px);
+    mask-image:linear-gradient(to bottom, transparent 0%, #000 30%, #000 70%, transparent 100%);
+    opacity:0.6;
+  }
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 28px;
+    background:rgba(8,12,20,0.88);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(148,163,184,0.08);
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-0.01em;font-size:17px}
+  .brand .pulse{color:var(--copper-light);font-size:20px}
+  .brand b{color:var(--copper-light)}
+  nav .links{display:flex;gap:26px;align-items:center}
+  nav a{color:var(--text-dim);text-decoration:none;font-size:14px;font-weight:700;transition:color .2s}
+  nav a:hover{color:var(--text)}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--copper);color:#fff;text-decoration:none;
+    font-weight:800;font-size:14px;
+    padding:11px 20px;border-radius:8px;
+    border:1px solid var(--copper-light);
+    transition:transform .15s ease, box-shadow .2s ease, background .2s;
+    box-shadow:0 6px 24px rgba(194,65,12,0.25);
+  }
+  .btn:hover{background:var(--copper-light);transform:translateY(-2px);box-shadow:0 10px 30px rgba(194,65,12,0.38)}
+  .btn.ghost{background:transparent;color:var(--text);box-shadow:none;border:1px solid rgba(234,88,12,0.5)}
+  .btn.ghost:hover{background:rgba(234,88,12,0.12)}
+
+  .eyebrow{
+    font-size:13px;font-weight:800;letter-spacing:0.22em;text-transform:uppercase;
+    color:var(--copper-light);
+  }
+
+  /* HERO */
+  header{padding:170px 0 90px;position:relative}
+  .hero-inner{max-width:780px}
+  h1{
+    font-size:clamp(38px,6vw,68px);line-height:1.04;font-weight:800;letter-spacing:-0.025em;
+    margin:22px 0 0;
+  }
+  h1 .accent{color:var(--copper-light)}
+  .hero-ar{
+    font-family:'Cairo',sans-serif;font-weight:900;direction:rtl;
+    font-size:clamp(22px,3.4vw,34px);color:var(--text);margin-top:18px;
+  }
+  .hero-sub{
+    font-size:clamp(16px,2vw,19px);color:var(--text-dim);max-width:600px;margin:24px 0 36px;
+  }
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .wins{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:26px}
+  .wins .wl{font-family:'Montserrat',sans-serif;font-weight:900;font-size:14px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text)}
+  .wins .wl{flex-basis:100%}
+  .wins .pill{font-size:12px;padding:6px 12px;white-space:nowrap}
+  @media (max-width:430px){.wins .pill{font-size:10.5px;letter-spacing:0.05em;padding:6px 10px}}
+  .trust{display:flex;gap:28px;margin-top:46px;flex-wrap:wrap}
+  .trust .item{display:flex;flex-direction:column;gap:2px}
+  .trust .num{font-family:'Montserrat',sans-serif;font-weight:900;font-size:30px;color:var(--text)}
+  .trust .lbl{font-size:13px;color:var(--text-dim);font-weight:600}
+
+  /* SECTION TITLE */
+  .section{padding:70px 0}
+  .section-head{margin-bottom:42px;max-width:620px}
+  .section-head h2{font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-0.02em;margin-top:10px}
+  .section-head p{color:var(--text-dim);margin-top:12px;font-size:16px}
+  .rule{height:2px;width:54px;background:var(--copper);margin-top:16px;border-radius:2px}
+
+  /* PROJECT GRID */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+  .card{
+    background:var(--surface);
+    border:1px solid rgba(148,163,184,0.12);
+    border-top:2px solid var(--border-copper);
+    border-radius:10px;padding:26px;
+    box-shadow:0 6px 28px rgba(0,0,0,0.55);
+    transition:transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    display:flex;flex-direction:column;
+  }
+  .card:hover{transform:translateY(-4px);border-top-color:var(--copper-light);box-shadow:0 16px 44px rgba(0,0,0,0.6)}
+  .card.soon{opacity:0.66}
+  .tagrow{display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+  .pill{
+    font-size:11px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;
+    padding:5px 10px;border-radius:999px;
+  }
+  .pill.live{background:rgba(22,163,74,0.15);color:#22C55E;border:1px solid rgba(22,163,74,0.4)}
+  .pill.live::before{content:"●";margin-right:6px;font-size:9px;vertical-align:middle}
+  .pill.type{background:rgba(234,88,12,0.12);color:var(--copper-light);border:1px solid rgba(234,88,12,0.35)}
+  .pill.soon{background:rgba(148,163,184,0.12);color:var(--text-dim);border:1px solid rgba(148,163,184,0.25)}
+  .pill.beta{background:rgba(234,88,12,0.14);color:var(--copper-light);border:1px solid rgba(234,88,12,0.5)}
+  .pill.beta::before{content:"●";margin-right:6px;font-size:9px;vertical-align:middle}
+  .card h3{font-size:22px;font-weight:800;letter-spacing:-0.01em;margin-bottom:10px}
+  .card p{color:var(--text-dim);font-size:15px;flex:1}
+  .card .go{margin-top:18px;color:var(--copper-light);font-weight:800;font-size:14px;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+  .card .go:hover{gap:10px}
+  /* project-card thumbnail — bleeds to the card edges */
+  .card-shot{
+    width:calc(100% + 52px);margin:-26px -26px 20px;height:auto;aspect-ratio:16/10;
+    object-fit:cover;object-position:top center;display:block;
+    border-radius:9px 9px 0 0;border-bottom:1px solid rgba(148,163,184,0.12);
+    background:var(--bg-deep);
+  }
+  .card-shot.fit{object-fit:contain;object-position:center;background:#0F172A}
+  .card{cursor:pointer}
+  /* AI VIDEO section: showreel + video cards (plain links, outside the case viewer) */
+  .reel{border-radius:10px;overflow:hidden;border:1px solid rgba(148,163,184,0.12);border-top:2px solid var(--border-copper);box-shadow:0 6px 28px rgba(0,0,0,0.55);background:#000;margin-bottom:22px}
+  .reel video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+  .vgrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+  .vcard{
+    background:var(--surface);border:1px solid rgba(148,163,184,0.12);border-top:2px solid var(--border-copper);
+    border-radius:10px;padding:26px;box-shadow:0 6px 28px rgba(0,0,0,0.55);
+    transition:transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    display:flex;flex-direction:column;color:var(--text);text-decoration:none;
+  }
+  .vcard:hover{transform:translateY(-4px);border-top-color:var(--copper-light);box-shadow:0 16px 44px rgba(0,0,0,0.6)}
+  .vcard .card-shot{object-position:center}
+  .vcard h3{font-size:22px;font-weight:800;letter-spacing:-0.01em;margin-bottom:10px}
+  .vcard p{color:var(--text-dim);font-size:15px;flex:1}
+  .vcard .go{margin-top:18px;color:var(--copper-light);font-weight:800;font-size:14px;display:inline-flex;gap:6px;align-items:center}
+  .pill.flag{background:rgba(234,88,12,0.18);color:#FB923C;border:1px solid rgba(234,88,12,0.6)}
+  .pill.flag::before{content:"★";margin-right:6px;font-size:9px;vertical-align:middle}
+
+  /* CASE STUDY — collapsed into an expandable viewer */
+  #case-viewer > .case{display:none;padding:26px 0 60px}
+  #case-viewer > .case.open{display:block;animation:caseIn .35s ease}
+  @keyframes caseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .case-hero{position:relative}
+  .case-close{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;
+    background:rgba(148,163,184,0.08);border:1px solid rgba(148,163,184,0.28);color:var(--text-dim);
+    font-size:15px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;
+    transition:background .2s,color .2s,border-color .2s}
+  .case-close:hover{background:var(--copper);border-color:var(--copper-light);color:#fff}
+  .viewer-hint{max-width:var(--maxw);margin:0 auto;padding:26px 28px 6px;color:var(--text-dim);font-size:14px;font-weight:600;display:flex;gap:8px;align-items:center}
+  .viewer-hint .dot{color:var(--copper-light)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--copper-light);outline-offset:2px}
+  .case{padding:30px 0 70px}
+  .case-hero{
+    background:var(--surface);border:1px solid rgba(148,163,184,0.12);
+    border-top:2px solid var(--copper);border-radius:12px;
+    padding:38px;box-shadow:0 8px 34px rgba(0,0,0,0.5);
+  }
+  .case-hero .tagrow{margin-bottom:18px}
+  .case-hero h2{font-size:clamp(26px,4vw,40px);font-weight:800;letter-spacing:-0.02em}
+  .case-hero .ar{font-family:'Cairo',sans-serif;font-weight:900;direction:rtl;color:var(--copper-light);font-size:22px;margin-top:8px}
+  .case-hero .lead{color:var(--text-dim);font-size:17px;margin-top:16px;max-width:680px}
+  .case-block{margin-top:40px}
+  .case-block .eyebrow{display:block;margin-bottom:10px}
+  .case-block h4{font-size:22px;font-weight:800;margin-bottom:12px;letter-spacing:-0.01em}
+  .case-block p{color:var(--text-dim);font-size:16px;max-width:760px}
+  .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:20px}
+  .feat .f{
+    background:rgba(8,12,20,0.5);border:1px solid rgba(148,163,184,0.1);
+    border-radius:8px;padding:16px 18px;
+  }
+  .feat .f .ck{color:var(--success);font-weight:900;margin-right:8px}
+  .feat .f b{font-weight:800;font-size:15px}
+  .feat .f span{display:block;color:var(--text-dim);font-size:14px;margin-top:4px}
+  .stack{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .chip{
+    font-family:'Manrope';font-weight:800;font-size:13px;
+    background:rgba(8,12,20,0.6);border:1px solid rgba(234,88,12,0.3);
+    color:var(--text);padding:9px 14px;border-radius:8px;
+  }
+  .chip .free{color:var(--success)}
+  .builtby{
+    margin-top:34px;display:flex;gap:16px;align-items:flex-start;
+    background:linear-gradient(90deg, rgba(194,65,12,0.10), transparent);
+    border-left:3px solid var(--copper);border-radius:8px;padding:20px 22px;
+  }
+  .builtby .ico{font-size:26px}
+  .builtby p{color:var(--text);font-size:16px;font-weight:600;max-width:680px}
+  .builtby p b{color:var(--copper-light)}
+  .case-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+  .note{display:flex;align-items:center;gap:8px;color:var(--text-dim);font-size:13.5px;font-weight:600;margin-top:14px}
+  .note .dot{color:var(--copper-light)}
+
+  /* SCRIBE transcript -> note demo */
+  .scribe-demo{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:start;margin-top:20px}
+  .scribe-col{background:rgba(8,12,20,0.55);border:1px solid rgba(148,163,184,0.1);border-radius:10px;padding:18px 20px}
+  .scribe-col .lab{font-size:11.5px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-dim);margin-bottom:14px;display:block}
+  .scribe-raw{font-family:'Cairo',sans-serif;direction:rtl;color:var(--text-dim);font-size:14.5px;line-height:1.95;white-space:pre-line;max-height:430px;overflow:auto}
+  .scribe-arrow{display:flex;align-items:center;justify-content:center;color:var(--copper-light);font-size:30px;font-weight:900;padding-top:30px}
+  .note-row{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid rgba(148,163,184,0.08);font-size:14px}
+  .note-row:last-child{border-bottom:none}
+  .note-row .k{color:var(--copper-light);font-weight:800;min-width:78px;flex-shrink:0}
+  .note-row .v{color:var(--text)}
+  .scribe-shot{width:100%;height:auto;border-radius:10px;border:1px solid rgba(148,163,184,0.14);margin-top:20px;box-shadow:0 10px 34px rgba(0,0,0,0.5)}
+  /* the Lajument ad is a vertical 9:16 reel: phone-width and centered, like the clip it is */
+  video.scribe-shot{max-width:390px;display:block;margin-inline:auto}
+  .privacy-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:18px}
+  .privacy-steps .ps{background:rgba(8,12,20,0.5);border:1px solid rgba(148,163,184,0.1);border-left:3px solid var(--copper);border-radius:8px;padding:14px 16px}
+  .privacy-steps .ps b{font-size:14px;font-weight:800;display:block;margin-bottom:3px}
+  .privacy-steps .ps span{color:var(--text-dim);font-size:13.5px}
+  @media(max-width:760px){.scribe-demo{grid-template-columns:1fr}.scribe-arrow{transform:rotate(90deg);padding:0}}
+
+  /* CHIP NAV (scrollspy) */
+  .chipnav{position:sticky;top:61px;z-index:40;background:rgba(8,12,20,0.82);backdrop-filter:blur(12px);border-top:1px solid rgba(148,163,184,0.08);border-bottom:1px solid rgba(148,163,184,0.08)}
+  .chipnav .inner{max-width:var(--maxw);margin:0 auto;padding:10px 28px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chipnav .inner::-webkit-scrollbar{display:none}
+  .chipnav a{flex:0 0 auto;font-size:12.5px;font-weight:800;color:var(--text-dim);text-decoration:none;padding:7px 14px;border-radius:999px;border:1px solid rgba(148,163,184,0.18);transition:color .2s,border-color .2s,background .2s;white-space:nowrap}
+  .chipnav a:hover{color:var(--text);border-color:rgba(234,88,12,0.5)}
+  .chipnav a.on{color:#fff;background:var(--copper);border-color:var(--copper-light)}
+
+  section[id],footer[id]{scroll-margin-top:112px}
+
+  /* GRID GROUP LABELS */
+  .group-label{display:flex;align-items:center;gap:14px;margin:46px 0 20px}
+  .group-label .t{font-size:13px;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;color:var(--copper-light)}
+  .group-label .line{flex:1;height:1px;background:rgba(148,163,184,0.14)}
+  .group-note{color:var(--text-dim);font-size:15px;max-width:660px;margin:-6px 0 24px}
+  #lab{scroll-margin-top:112px}
+  .pill.lab{background:rgba(148,163,184,0.12);color:#CBD5E1;border:1px solid rgba(148,163,184,0.3)}
+
+  /* LAB INTRO */
+  .lab-intro{padding:80px 0 10px}
+  .lab-intro .rule{background:var(--copper)}
+
+  /* BACK TO TOP */
+  .backtop{position:fixed;right:22px;bottom:22px;z-index:60;width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid rgba(234,88,12,0.45);color:var(--copper-light);font-size:18px;font-weight:900;display:flex;align-items:center;justify-content:center;text-decoration:none;opacity:0;pointer-events:none;transition:opacity .3s;box-shadow:0 8px 24px rgba(0,0,0,0.5)}
+  .backtop.show{opacity:1;pointer-events:auto}
+  .backtop:hover{background:var(--copper);color:#fff}
+
+  /* REDUCED MOTION */
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    #case-viewer > .case.open{animation:none}
+  }
+
+  /* CONTACT / FOOTER */
+  footer{padding:70px 0 50px;border-top:1px solid rgba(148,163,184,0.1);margin-top:40px;text-align:center}
+  footer h2{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-0.02em}
+  footer p{color:var(--text-dim);margin:14px auto 28px;max-width:520px}
+  .foot-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .copyright{margin-top:46px;color:var(--text-dim);font-size:13px}
+
+  /* reveal animation */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:640px){
+    nav{padding:12px 16px}
+    nav .links a:not(.btn){display:none}
+    .brand{font-size:15px}
+    nav .btn{padding:9px 14px;font-size:13px;white-space:nowrap}
+    .trust{gap:20px}
+    .chipnav{top:49px}
+    .chipnav .inner{padding:8px 16px}
+    section[id],footer[id]{scroll-margin-top:96px}
+  }
+
+  /* ---- clinic page additions ---- */
+  .rtl{direction:rtl;text-align:right;font-family:'Cairo',sans-serif}
+  .hero-inner.rtl{max-width:820px}
+  .h1-ar{font-family:'Cairo',sans-serif;font-weight:900;font-size:clamp(34px,5.4vw,60px);line-height:1.22;letter-spacing:0;margin:22px 0 0}
+  .h1-ar .accent{color:var(--copper-light)}
+  .h1-en{font-family:'Manrope',sans-serif;direction:ltr;text-align:right;font-size:clamp(16px,2vw,20px);font-weight:700;color:var(--text-dim);margin-top:14px;letter-spacing:-0.01em}
+  .rtl .hero-sub{font-family:'Cairo',sans-serif;font-weight:600;font-size:clamp(16px,2vw,19px);line-height:1.9;max-width:640px}
+  .rtl .hero-cta,.rtl .wins,.rtl .trust{justify-content:flex-start}
+  .rtl .btn{font-family:'Cairo',sans-serif;font-weight:700;font-size:15px}
+  .rtl .wins .wl{font-family:'Cairo',sans-serif;letter-spacing:0;text-transform:none;font-weight:800}
+  .rtl .trust .lbl{font-family:'Cairo',sans-serif;font-weight:600}
+  .rtl .eyebrow{letter-spacing:0;text-transform:none;font-family:'Cairo',sans-serif;font-weight:800;font-size:14px}
+  .rtl h2{font-family:'Cairo',sans-serif;font-weight:900;line-height:1.35}
+  .rtl .section-head p{font-family:'Cairo',sans-serif;font-weight:600;line-height:1.9}
+  .fixes{display:grid;grid-template-columns:1fr;gap:14px;margin-top:28px}
+  @media(min-width:640px){.fixes{grid-template-columns:1fr 1fr}}
+  @media(min-width:1000px){.fixes{grid-template-columns:repeat(4,1fr)}}
+  .fixes .fx{background:var(--surface);border:1px solid rgba(148,163,184,0.12);border-radius:14px;padding:22px 22px 20px;transition:border-color .2s,transform .2s}
+  .fixes .fx:hover{border-color:var(--border-copper);transform:translateY(-2px)}
+  .fixes .fx b{display:block;font-family:'Cairo',sans-serif;font-weight:800;font-size:17px;color:var(--text);margin-bottom:8px}
+  .fixes .fx span{display:block;font-family:'Cairo',sans-serif;font-weight:500;font-size:15px;line-height:1.85;color:var(--text-dim)}
+  .fixes .fx .n{display:inline-block;font-family:'Montserrat',sans-serif;font-weight:900;font-size:12px;color:var(--copper-light);letter-spacing:0.12em;margin-bottom:10px}
+  .start{margin-top:34px;background:rgba(194,65,12,0.08);border:1px solid rgba(234,88,12,0.28);border-radius:14px;padding:24px 26px}
+  .start p{font-family:'Cairo',sans-serif;font-weight:600;font-size:16px;line-height:1.95;color:var(--text);max-width:760px}
+  .start p b{color:var(--copper-light);font-weight:800}
+  .card .ar{font-family:'Cairo',sans-serif;direction:rtl;text-align:right;font-weight:700;font-size:15px;line-height:1.8;color:var(--text);margin:0 0 8px}
+  .bridge{margin:10px 0 0;border-top:1px solid rgba(148,163,184,0.1);padding-top:40px}
+  .bridge p{font-family:'Cairo',sans-serif;font-weight:600;font-size:16px;line-height:1.9;color:var(--text-dim)}
+  .bridge a{color:var(--copper-light);font-weight:800;text-decoration:none}
+  .bridge a:hover{text-decoration:underline}
+  footer.rtl h2{font-family:'Cairo',sans-serif}
+  footer.rtl p{font-family:'Cairo',sans-serif;font-weight:600;line-height:1.9}
+  .wa{background:#16A34A;border-color:#22C55E;box-shadow:0 6px 24px rgba(22,163,74,0.25)}
+  .wa:hover{background:#22C55E;box-shadow:0 10px 30px rgba(22,163,74,0.38)}
+  @media(max-width:640px){nav .links a.lang{display:inline-flex}}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="brand"><span class="pulse">❤</span> Dr.&nbsp;Mohamed&nbsp;<b>Mostafa</b></div>
+<div class="links">
+<a href="#how">إيه اللي بظبطه</a>
+<a href="#clinics">الأدوات</a>
+<a href="../">English site</a>
+<a class="btn wa" href="https://wa.me/201555998590" target="_blank" rel="noopener">واتساب</a>
+</div>
+</nav>
+<header>
+<div class="wrap hero-inner rtl reveal">
+<span class="eyebrow">طبيب قلب · ذكاء اصطناعي للعيادات</span>
+<h1 class="h1-ar">أدوات ذكاء اصطناعي <span class="accent">بتشتغل فعلاً</span> في عيادات حقيقية.</h1>
+<div class="h1-en">Cardiologist · AI consultant for clinics · Cairo</div>
+<div class="wins">
+<span class="wl">فايز بمسابقتين دوليتين في الذكاء الاصطناعي</span>
+<span class="pill flag">1st Place · Agents at Work 2026 (Untap)</span>
+<span class="pill flag">2nd Place · OpenAI Build Week 2026</span>
+</div>
+<p class="hero-sub">أنا طبيب قلب شغال في المستشفى، وبصمم وأبني أدوات ذكاء اصطناعي للعيادات: التواصل مع المرضى على الواتساب، تأكيد المواعيد وتغييرها، والمتابعة بعد الزيارة. كل أداة بالعربي والإنجليزي، واتجربت مع مرضى حقيقيين قبل ما توصلك.</p>
+<div class="hero-cta">
+<a class="btn" href="../tarek/" target="_blank" rel="noopener">جرّب مساعد العيادة «طارق» دلوقتي</a>
+<a class="btn ghost" href="#how">إيه اللي ممكن يتظبط في عيادتك</a>
+</div>
+<div class="trust">
+<div class="item"><span class="num">10</span><span class="lbl">أدوات اتبنت وبتشتغل كل يوم</span></div>
+<div class="item"><span class="num">4</span><span class="lbl">شغالة أونلاين، افتحها دلوقتي</span></div>
+<div class="item"><span class="num">AR + EN</span><span class="lbl">بالعربي والإنجليزي</span></div>
+</div>
+</div>
+</header>
+<section class="section" id="how">
+<div class="wrap rtl">
+<div class="section-head reveal">
+<span class="eyebrow">إيه اللي بظبطه</span>
+<h2>أربع حاجات بتاخد وقت الفريق كل يوم، وينفع تتظبط</h2>
+<p>مش تطبيق جديد ولا موظف زيادة. كل ده بيتبني على الواتساب والصفحات اللي عندكم بالفعل، وبيشتغل بأسلوب العيادة نفسها.</p>
+<div class="rule"></div>
+</div>
+<div class="fixes">
+<div class="fx reveal"><span class="n">01</span><b>تأكيد المواعيد وتغييرها</b><span>رسالة قبل الميعاد فيها الدكتور والفرع والساعة. ولو الميعاد لازم يتحرك، المريض ياخد اختيارين أو تلاتة ويختار بنفسه، بدل ما يتفاجئ.</span></div>
+<div class="fx reveal"><span class="n">02</span><b>الأسئلة اللي بتتكرر طول اليوم</b><span>الأسعار، المواعيد، العنوان، التحضير قبل الزيارة. إجابة واحدة واضحة بكلام العيادة، في أي وقت، من غير ما السكرتارية تسيب اللي في إيدها.</span></div>
+<div class="fx reveal"><span class="n">03</span><b>المتابعة بعد الزيارة</b><span>اطمئنان على المريض بعد الإجراء، وتذكير بالجلسة الجاية في وقتها. المريض اللي حد سأل عليه بيرجع، وبيجيب غيره.</span></div>
+<div class="fx reveal"><span class="n">04</span><b>تقييمات جوجل</b><span>طلب التقييم من المريض المبسوط في اللحظة الصح، ورد سريع ومحترم على أي شكوى قبل ما تبقى نجمة واحدة على الملأ.</span></div>
+</div>
+<div class="start reveal">
+<p><b>بنبدأ إزاي؟</b> مكالمة قصيرة: بعرض عليك اللي لاحظته في طريقة تواصل عيادتك مع المرضى، وبتقولّي إيه اللي بيضايقك فعلاً. لو شُفنا إن فيه حاجة تستاهل، ببدأ بدراسة قصيرة على عيادتك إنت، وبعدها نبني أداة واحدة ونشوف نتيجتها قبل أي توسيع.</p>
+</div>
+</div>
+</section>
+<section class="section" id="clinics">
+<div class="wrap">
+<div class="section-head rtl reveal">
+<span class="eyebrow">الأدوات</span>
+<h2>ست أدوات اتبنت لعيادات وأطباء ومرضى حقيقيين</h2>
+<p>الأولى شغالة أونلاين دلوقتي وتقدر تجرّبها بنفسك. دوس على أي كارت تقرأ قصته كاملة: المشكلة، الحل، وإيه اللي حصل.</p>
+<div class="rule"></div>
+</div>
+<div class="grid">
+<div class="card reveal">
+        <img width="1200" height="806" class="card-shot" src="../tarek-chat.jpg" alt="Tarek clinic assistant chat — bilingual Arabic and English welcome with quick-reply options" loading="lazy" />
+        <div class="tagrow">
+          <span class="pill flag">1st Place · Agents at Work</span>
+          <span class="pill live">Live</span>
+          <span class="pill type">Chatbot</span>
+        </div>
+        <h3>Tarek — AI Clinic Assistant</h3>
+<p class="ar">مساعد عيادة على الواتساب والموقع: بيرد على المرضى ٢٤ ساعة، بيجاوب أسئلتهم بأمان، وبيحجز في جدول العيادة مباشرة.</p>
+<p>A bilingual AI front-desk that answers patients 24/7, gives safe medical guidance, and books appointments straight into the clinic's records — no app, no extra staff. Rebuilt as Nowa, a clinic waiting-room agent, it won 1st place of 14 teams at Agents at Work 2026.</p>
+        <a class="go" href="#tarek">Read the case study →</a>
+      </div>
+<div class="card reveal">
+        <img width="1400" height="876" class="card-shot" src="../hakeem-ui.png" alt="Hakeem medical scribe interface showing the local de-identification steps and generated note" loading="lazy" />
+        <div class="tagrow">
+          <span class="pill beta">Beta · in trial</span>
+          <span class="pill type">Workflow AI</span>
+        </div>
+        <h3>Hakeem — AI Medical Scribe</h3>
+<p class="ar">بيسمع الكشف وبيحوّله لنوت طبية مرتبة، بالعربي المصري، وبيانات المريض مش بتخرج من جهاز الدكتور.</p>
+<p>Records a spoken consultation and turns it into a clean, structured clinical note — in real Egyptian Arabic — while the patient's identity never leaves the doctor's own machine. Built for my daily clinic work first.</p>
+        <a class="go" href="#hakeem">Read the case study →</a>
+      </div>
+<div class="card reveal">
+        <img width="1200" height="806" class="card-shot" src="../bedaya-app.jpg" alt="Bedaya web app — Arabic landing screen for a personalised weight-loss starting point" loading="lazy" />
+        <div class="tagrow">
+          <span class="pill live">Live</span>
+          <span class="pill type">Health Web App</span>
+        </div>
+        <h3>Bedaya — Your Starting Point</h3>
+<p class="ar">تطبيق ويب مجاني بالعربي: بيدي المريض أرقامه الحقيقية وخطة أكل مصرية في دقيقتين.</p>
+<p>A free Arabic web app that gives anyone beginning a weight-loss journey their real numbers and a plan built around the Egyptian food they actually eat — in two minutes. The medical math is locked; the AI only personalises the food.</p>
+        <a class="go" href="#bedaya">Read the case study →</a>
+      </div>
+<div class="card reveal">
+        <img width="1200" height="800" class="card-shot" src="../pulse-dashboard.jpg" alt="Pulse dashboard tracking a cardiac arrest — showing rhythm, CPR cycle, shock count and the next recommended action" loading="lazy" />
+        <div class="tagrow">
+          <span class="pill flag">OpenAI Build Week Winner</span>
+          <span class="pill type">Open source</span>
+        </div>
+        <h3>Pulse — AI Teammate for Cardiac Arrest</h3>
+<p class="ar">مساعد ذكاء اصطناعي لفريق الإنعاش: بيتابع حالة الـ arrest وبيقترح الخطوة الجاية. المركز التاني في OpenAI Build Week 2026.</p>
+<p>2nd Place in Work &amp; Productivity at OpenAI Build Week 2026. Pulse listens to a resuscitation, tracks the state of the arrest, and surfaces the next action without being asked — while a deterministic engine, never the AI, holds the clinical state. Public repo, demo film, 443 tests.</p>
+        <a class="go" href="#pulse">Read the case study →</a>
+      </div>
+<div class="card reveal">
+        <img width="1600" height="685" class="card-shot fit" src="../drwhisper-app.jpg" alt="Dr Whisper — copper microphone app icon above the floating dictation pill" loading="lazy" />
+        <div class="tagrow">
+          <span class="pill type">macOS app</span>
+                  </div>
+        <h3>Dr Whisper — Offline Medical Dictation</h3>
+<p class="ar">إملاء طبي على الماك شغال أوفلاين بالكامل: اضغط، اتكلم عربي أو إنجليزي، والنص يظهر في أي برنامج.</p>
+<p>Hold a key, speak Arabic or English, and clean text lands in any app. The speech model runs entirely on the machine — nothing you say ever leaves the computer, which is the only privacy model medical dictation should accept.</p>
+        <a class="go" href="#drwhisper">Read the case study →</a>
+      </div>
+<div class="card reveal">
+        <img width="1600" height="1000" class="card-shot" src="../chd-hub.jpg" alt="CHD Revision hub — interactive fetal circulation lesson with a clickable shunt diagram" loading="lazy" />
+        <div class="tagrow">
+          <span class="pill live">Live</span>
+          <span class="pill type">Medical education</span>
+        </div>
+        <h3>EPS &amp; CHD Hubs — Interactive Cardiology Revision</h3>
+<p class="ar">موقعين مجانيين لمراجعة القلب بالرسوم المتحركة، اتبنوا لامتحان حقيقي واتسابوا أونلاين للزملا.</p>
+<p>Two live web hubs that turn the hardest cardiology modules into diagrams you click and watch move. 15 animated lessons, a 106-question mock exam, and print-ready study books — built in days for a real exam, left online free for colleagues.</p>
+        <a class="go" href="#studyhubs">Read the case study →</a>
+      </div>
+
+</div>
+<div class="bridge rtl reveal">
+<p>بشتغل كمان مع شركات ومحلات بعيد عن الطب: متجر إلكتروني كامل، فيديوهات بالذكاء الاصطناعي، وأنظمة داخلية. <a href="../">شوف الصفحة الكاملة بالإنجليزي ←</a></p>
+</div>
+</div>
+</section>
+
+<div class="chipnav" id="chipnav">
+<div class="inner">
+<a href="#tarek">Tarek</a>
+<a href="#hakeem">Hakeem</a>
+<a href="#bedaya">Bedaya</a>
+<a href="#pulse">Pulse</a>
+<a href="#drwhisper">Dr Whisper</a>
+<a href="#studyhubs">Study Hubs</a>
+</div>
+</div>
+
+<div id="case-viewer">
+<section class="case" id="tarek">
+  <div class="wrap">
+    <div class="case-hero reveal">
+      <button class="case-close" aria-label="Close case study">✕</button>
+      <div class="tagrow">
+        <span class="pill live">Live now</span>
+        <span class="pill type">AI Front-desk</span>
+      </div>
+      <h2>Tarek — the AI front-desk for clinics</h2>
+      <div class="ar">طارق — مساعد استقبال ذكي للعيادة</div>
+      <p class="lead">A 24/7 bilingual AI receptionist that answers patients in real Egyptian Arabic and English, gives safe medical guidance, and books appointments automatically — designed and safety-tuned by a practicing cardiologist.</p>
+      <div class="case-cta">
+        <a class="btn" href="https://drmohpioneer.github.io/justdrmoh/tarek/" target="_blank" rel="noopener">Open the live demo →</a>
+      </div>
+      <div class="note"><span class="dot">⏳</span> The demo runs on a free server — give it up to a minute to wake up on the first click.</div>
+    </div>
+
+    <div class="case-block reveal">
+      <span class="eyebrow">The problem</span>
+      <h4>Clinics lose patients in the gaps</h4>
+      <p>A question at 11pm. "What do I do before the test?" "Do I even need to come in?" When no one answers, the patient books somewhere else. Front-desk staff can't be online around the clock — and most clinic chatbots are worse than nothing: they either invent dangerous medical advice or can't actually <em>do</em> anything useful.</p>
+    </div>
+
+    <div class="case-block reveal">
+      <span class="eyebrow">The solution</span>
+      <h4>An AI receptionist that actually works — safely</h4>
+      <p>Tarek talks to patients in natural Egyptian Arabic and English, around the clock. He answers heart-health questions, explains things in plain language, gives safe first-aid guidance and flags clearly when a patient should head to the ER, and books appointments straight into the clinic's Google Sheet. No app to download, no extra staff to hire.</p>
+      <div class="feat">
+        <div class="f"><b><span class="ck">✓</span>Answers FAQs 24/7</b><span>Hours, location, services, prep instructions — instantly.</span></div>
+        <div class="f"><b><span class="ck">✓</span>Plain-language medical help</b><span>Explains conditions &amp; medications in real Egyptian Arabic.</span></div>
+        <div class="f"><b><span class="ck">✓</span>Safe triage &amp; escalation</b><span>Flags red-flag symptoms → "see a doctor now."</span></div>
+        <div class="f"><b><span class="ck">✓</span>Books appointments</b><span>Captures the booking into Google Sheets automatically.</span></div>
+        <div class="f"><b><span class="ck">✓</span>Fully bilingual</b><span>Switches between Arabic and English seamlessly.</span></div>
+        <div class="f"><b><span class="ck">✓</span>Secure by design</b><span>No exposed keys, least-privilege, filtered output.</span></div>
+      </div>
+      <img width="1200" height="806" class="scribe-shot" src="../tarek-chat.jpg" alt="Tarek clinic assistant — the live chat opening with a bilingual welcome and quick-reply options for emergencies, first aid, and booking" loading="lazy" />
+    </div>
+
+    <div class="case-block reveal">
+      <span class="eyebrow">Why it's not "just a GPT wrapper"</span>
+      <h4>Built to a professional security standard</h4>
+      <p>Most AI bots are "vibe-coded" — the API key sits exposed in the patient's browser, there are no safety limits, and they're trivial to break. Tarek is built on the secure backend-proxy pattern: the key never touches the patient's phone, every reply is filtered as plain text, and the bot can only do safe things — answer and book, nothing else. There's nothing for an attacker to steal and nothing dangerous for it to do.</p>
+      <div class="stack">
+        <span class="chip">Gemini — the brain</span>
+        <span class="chip">Python backend proxy</span>
+        <span class="chip">Google Sheets booking</span>
+        <span class="chip">Render hosting</span>
+      </div>
+    </div>
+
+    <div class="builtby reveal">
+      <span class="ico">🩺</span>
+      <p>Designed, safety-tuned, and built by a <b>practicing cardiologist</b> — so the medical guidance is correct, the tone fits real patients, and the bot knows exactly when to stop and say "go see a doctor." That's the part a generic developer can't do.</p>
+    </div>
+
+    <div class="case-cta reveal">
+      <a class="btn" href="https://drmohpioneer.github.io/justdrmoh/tarek/" target="_blank" rel="noopener">Try Tarek live →</a>
+      <a class="btn ghost" href="#contact">Want one for your clinic?</a>
+    </div>
+    <div class="note reveal"><span class="dot">⏳</span> Hosted on a free server — the demo can take up to a minute to wake on first load. This is a generic demo clinic; your version would be built around your own clinic's data.</div>
+  </div>
+</section>
+<section class="case" id="hakeem">
+  <div class="wrap">
+    <div class="case-hero reveal">
+      <button class="case-close" aria-label="Close case study">✕</button>
+      <div class="tagrow">
+        <span class="pill beta">Beta · in private trial</span>
+        <span class="pill type">AI Medical Scribe</span>
+      </div>
+      <h2>Hakeem — the AI scribe that speaks your Arabic</h2>
+      <div class="ar">حكيم — كاتب الكشف الذكي للطبيب المصري</div>
+      <p class="lead">An ambient AI scribe for Egyptian doctors. It listens to the consultation in real colloquial Arabic and writes the clinical note for you — while the patient's identity never leaves your computer. Currently in private trial on my own clinic visits.</p>
+      <div class="note"><span class="dot">📹</span> Full walkthrough video coming. It runs on real patient consultations, so there's no public click-to-try demo — here's exactly what it does instead.</div>
+    </div>
+
+    <div class="case-block reveal">
+      <span class="eyebrow">The problem</span>
+      <h4>Notes eat the doctor's day — and foreign tools can't do our Arabic</h4>
+      <p>Every visit ends with paperwork. Western AI scribes exist, but they choke on Egyptian colloquial Arabic, send patient data to foreign clouds, and weren't built for how a doctor here actually talks and writes. So most of us still type notes by hand, after hours.</p>
+    </div>
+
+    <div class="case-block reveal">
+      <span class="eyebrow">The solution</span>
+      <h4>Speak the visit. Get the note.</h4>
+      <p>Hakeem records the consultation, transcribes the messy spoken Arabic on the doctor's own machine, and structures it into a clean clinical note in the exact terse shorthand a cardiologist actually writes — in English <em>and</em> Arabic, plus a referral letter and a patient-friendly report. The doctor reviews, edits, and exports.</p>
+    </div>
+
+    <div class="case-block reveal">
+      <span class="eyebrow">See it work</span>
+      <h4>A real demo visit → the note Hakeem wrote</h4>
+      <p>Left: the raw spoken consultation, exactly as said — overlapping, half-finished, full of slang. Right: the structured note Hakeem produced from it, untouched.</p>
+      <div class="scribe-demo">
+        <div class="scribe-col">
+          <span class="lab">Raw transcript · demo consultation (fictional patient)</span>
+          <div class="scribe-raw">ازيك؟
+عندي وجع في بطني وبدوخ وبقيت
+عندك كام سنة؟ تلاتين سنة
+عندك ضغط أو سكر؟ لا الحمد لله
+مشاكل في الكبد أو الكلى؟ ما أعتقدش
+جالك قبل كده جلطات؟ لا الحمد لله
+عملتي رسم قلب؟ ما عملتش
+عملتي إيكو قبل كده؟ ما عملتش — هنحتاج نعمل إيكو
+عملتي تحاليل قريب؟ عملت سي بي سي
+الهيموجلوبين كان كام؟ حداشر تقريبًا
+ضغطك مية وعشرين على تمانين
+الهارت ريت خمسة وتمانين
+الشيست كلير
+البلان: هنعمل إيكو
+وهنعمل وظايف غدة — تي إس إتش وفري تي تري وتي فور
+ونتابع إن شاء الله
+الصداع اللي بييجي ده؟
+خدي بنادول وبلاش مسكنات تانية لحد ما نعمل التحاليل وتيجي</div>
+        </div>
+        <div class="scribe-arrow">→</div>
+        <div class="scribe-col">
+          <span class="lab">Hakeem's note · Clinical Note (EN) — untouched</span>
+          <div class="note-row"><span class="k">History</span><span class="v">30-year-old female, no comorbidities, presenting with abdominal pain, dizziness, vomiting, and headache</span></div>
+          <div class="note-row"><span class="k">C/O</span><span class="v">Abdominal pain, dizziness, vomiting, and headache</span></div>
+          <div class="note-row"><span class="k">S/P</span><span class="v">—</span></div>
+          <div class="note-row"><span class="k">ECG</span><span class="v">—</span></div>
+          <div class="note-row"><span class="k">Echo</span><span class="v">—</span></div>
+          <div class="note-row"><span class="k">O/E</span><span class="v">BP 120/80, HR 85; chest clear; cardiac normal; LL —</span></div>
+          <div class="note-row"><span class="k">Labs</span><span class="v">Recent CBC: Hb ~11</span></div>
+          <div class="note-row"><span class="k">Plan</span><span class="v">Investigations: Echo, TSH, free T3, T4. Meds: Panadol PRN for headache; avoid other painkillers. Follow up with results.</span></div>
+        </div>
+      </div>
+      <div class="note"><span class="dot">●</span> Note how it kept the English medical shorthand, caught every clinical detail from broken speech, and invented nothing — empty sections stay empty.</div>
+    </div>
+
+    <div class="case-block reveal">
+      <span class="eyebrow">Why it's safe</span>
+      <h4>The patient's identity never leaves the doctor's computer</h4>
+      <p>This is the part that matters for medical data. The audio is transcribed locally; names and identifiers are stripped on the machine before anything is sent; only de-identified placeholder text reaches the cloud (on a no-training tier); and the real values are restored locally on the final note.</p>
+      <div class="privacy-steps">
+        <div class="ps"><b>1 · Local transcription</b><span>whisper.cpp runs on the machine — the audio never leaves the computer.</span></div>
+        <div class="ps"><b>2 · Identifiers stripped here</b><span>Names &amp; IDs removed locally, before anything is sent.</span></div>
+        <div class="ps"><b>3 · Only de-identified text sent</b><span>The cloud sees placeholder tokens, never the real identity — no-training tier.</span></div>
+        <div class="ps"><b>4 · Real values restored locally</b><span>The final note gets the real details back, on the doctor's machine.</span></div>
+      </div>
+      <img width="1400" height="876" class="scribe-shot" src="../hakeem-ui.png" alt="Hakeem AI Medical Scribe — app interface showing the local de-identification steps and the generated clinical note" loading="lazy" />
+      <div class="stack">
+        <span class="chip">whisper.cpp — local ASR</span>
+        <span class="chip">On-machine de-identification</span>
+        <span class="chip">Gemini — structuring</span>
+        <span class="chip">EN + AR + referral + patient report</span>
+      </div>
+    </div>
+
+    <div class="builtby reveal">
+      <span class="ico">🩺</span>
+      <p>Built by a <b>practicing cardiologist</b> — so the note comes out in the exact shorthand a doctor actually writes, the Arabic is real clinic Arabic, and the privacy model is designed for how patient data is really handled. A generic developer would not know what a good note looks like.</p>
+    </div>
+
+    <div class="case-cta reveal">
+      <a class="btn ghost" href="#contact">Want it for your clinic? Get in touch →</a>
+    </div>
+    <div class="note reveal"><span class="dot">⏳</span> In private trial now — measuring accuracy on real consultations before a wider release.</div>
+  </div>
+</section>
+<section class="case" id="bedaya">
+  <div class="wrap">
+    <div class="case-hero reveal">
+      <button class="case-close" aria-label="Close case study">✕</button>
+      <div class="tagrow">
+        <span class="pill live">Live now</span>
+        <span class="pill type">Health Web App</span>
+      </div>
+      <h2>Bedaya — a real starting point for anyone who wants to begin</h2>
+      <div class="ar">بداية — أول خطوة لأي حد عايز يبدأ</div>
+      <p class="lead">A free Arabic web app for anyone starting a weight-loss journey. In two minutes it gives you your real numbers — what your body actually needs — and a plan built around the Egyptian food you already eat. Born from my own 25&nbsp;kg journey, and left completely free.</p>
+      <div class="case-cta">
+        <a class="btn" href="https://bedaya-iers.onrender.com" target="_blank" rel="noopener">Open Bedaya live →</a>
+      </div>
+      <div class="note"><span class="dot">⏳</span> Free server — give it up to a minute to wake on the first click.</div>
+    </div>
+
+    <div class="case-block reveal">
+      <span class="eyebrow">The problem</span>
+      <h4>Everyone starts with someone else's plan</h4>
+      <p>People don't quit because losing weight is hard — they quit because they start with a plan built for someone else's body and someone else's food. It doesn't fit, it feels like punishment, and a week later they stop. And no one tells a beginner the one thing that actually matters: what does <em>my</em> body need?</p>
+    </div>
+
+    <div class="case-block reveal">
+      <span class="eyebrow">The solution</span>
+      <h4>Your numbers, your food, free</h4>
+      <p>Bedaya asks a few questions in two minutes, then gives you your own numbers — your calories and protein — and a plan built on the food you really eat: foul, koshari, the things you order. It doesn't tell you to stop eating your food; it shows you how to make it work. And it's clear about its limits: it's a starting point, not a replacement for your doctor.</p>
+      <div class="feat">
+        <div class="f"><b><span class="ck">✓</span>Your real numbers</b><span>Calories &amp; protein computed for your body — not a generic target.</span></div>
+        <div class="f"><b><span class="ck">✓</span>Your Egyptian food</b><span>A plan on foul, koshari, what you order — not sad diet food.</span></div>
+        <div class="f"><b><span class="ck">✓</span>Two minutes</b><span>A few questions — no counting, no logging every bite.</span></div>
+        <div class="f"><b><span class="ck">✓</span>Safety-first</b><span>Flags when to see your own doctor; never overrides medical care.</span></div>
+        <div class="f"><b><span class="ck">✓</span>Works for eating out</b><span>Real "what to order" guidance, not just home cooking.</span></div>
+        <div class="f"><b><span class="ck">✓</span>Completely free</b><span>No ads, no upsell — the tool I wished I'd had.</span></div>
+      </div>
+      <img width="1200" height="806" class="scribe-shot" src="../bedaya-app.jpg" alt="Bedaya web app — the Arabic landing screen inviting anyone to get their real numbers and a plan in two minutes" loading="lazy" />
+    </div>
+
+    <div class="case-block reveal">
+      <span class="eyebrow">Why it's not "just a GPT wrapper"</span>
+      <h4>The medical numbers are locked — the AI never touches them</h4>
+      <p>The part that makes a health tool trustworthy: the calories and protein come from a fixed clinical engine, not the AI. The AI only arranges the <em>food</em> around those locked numbers — so it can never invent a wrong medical figure, no matter what a user types. On top of that: bot protection that doesn't punish real people, per-user limits, and no API key ever exposed in the browser.</p>
+      <div class="stack">
+        <span class="chip">Locked nutrition engine</span>
+        <span class="chip">Gemini — food only</span>
+        <span class="chip">Python (no framework)</span>
+        <span class="chip">Supabase</span>
+        <span class="chip">Cloudflare Turnstile</span>
+        <span class="chip">Render hosting</span>
+      </div>
+    </div>
+
+    <div class="builtby reveal">
+      <span class="ico">🩺</span>
+      <p>Built by a <b>practicing cardiologist</b> who lost 25&nbsp;kg himself — so the numbers are right, the food is real Egyptian food, and the tone is a doctor who's actually been there. I built the tool I wish I'd had when I started, and left it free.</p>
+    </div>
+
+    <div class="case-cta reveal">
+      <a class="btn" href="https://bedaya-iers.onrender.com" target="_blank" rel="noopener">Try Bedaya live →</a>
+      <a class="btn ghost" href="#contact">Want a tool like this?</a>
+    </div>
+    <div class="note reveal"><span class="dot">⏳</span> Hosted on a free server — it can take up to a minute to wake on first load.</div>
+  </div>
+</section>
+<section class="case" id="pulse">
+  <div class="wrap">
+    <div class="case-hero reveal">
+      <button class="case-close" aria-label="Close case study">✕</button>
+      <div class="tagrow">
+        <span class="pill flag">2nd Place Winner · OpenAI Build Week 2026</span>
+        <span class="pill type">AI Clinical Teammate</span>
+      </div>
+      <h2>Pulse — the AI teammate for a cardiac arrest</h2>
+      <div class="ar">بَلس — زميل ذكي وقت السكتة القلبية</div>
+      <p class="lead">Pulse won 2nd Place in Work &amp; Productivity at OpenAI Build Week 2026. During a resuscitation, it listens, keeps the clinical picture correct, and surfaces the next action without being asked — while deterministic code, never the language model, owns clinical state.</p>
+      <div class="case-cta">
+        <a class="btn" href="https://youtu.be/Ou2HArr33Ag" target="_blank" rel="noopener">▶ Watch the 2-minute demo</a>
+        <a class="btn ghost" href="https://devpost.com/software/pulse-ewjaf9" target="_blank" rel="noopener">View the award →</a>
+        <a class="btn ghost" href="https://github.com/drmohpioneer/pulse" target="_blank" rel="noopener">View the code →</a>
+      </div>
+      <div class="note"><span class="dot">●</span> A research prototype, not a medical device and not for use on real patients. Built to show the engineering, honestly labelled about its limits.</div>
+    </div>
+
+    <div class="case-block reveal">
+      <span class="eyebrow">The problem</span>
+      <h4>The information is already in the room — nobody can hold all of it</h4>
+      <p>Cardiac arrest is one of the most cognitively overloaded moments in medicine. Everything a leader needs to track is being said out loud by the team, but no one can hold rhythm, timing, shock count, drug timing, and the next decision in their head at once while the room is loud and moving. A CPR timer counts seconds and knows nothing about the patient. An AI scribe writes a document for afterwards. A chatbot waits to be asked. None of them is a teammate.</p>
+    </div>
+
+    <div class="case-block reveal">
+      <span class="eyebrow">The solution</span>
+      <h4>A teammate that listens, tracks the state, and speaks up</h4>
+      <p>Pulse listens to the room through a single phone, works out what is actually happening, and keeps the team's shared picture of the arrest correct and current — surfacing the next action, the timers, and the reversible causes to check, without being asked.</p>
+      <img width="1200" height="800" class="scribe-shot" src="../pulse-dashboard.jpg" alt="Pulse dashboard during a shockable arrest — VF rhythm, CPR cycle timer, shock count, and 'consider amiodarone' surfaced before anyone asked" loading="lazy" />
+      <div class="feat">
+        <div class="f"><b><span class="ck">✓</span>Tracks the whole arrest</b><span>Rhythm, CPR cycle, shocks, drug timing, reversible causes — live.</span></div>
+        <div class="f"><b><span class="ck">✓</span>Surfaces the next action</b><span>The primary action and its rationale, derived from state.</span></div>
+        <div class="f"><b><span class="ck">✓</span>Hears English &amp; Egyptian Arabic</b><span>Understands the room as it's actually spoken, code-switched.</span></div>
+        <div class="f"><b><span class="ck">✓</span>Never guesses silently</b><span>Every accepted event is confirmed and auditable, with undo.</span></div>
+      </div>
+    </div>
+
+    <div class="case-block reveal">
+      <span class="eyebrow">Why it's not "just a GPT wrapper"</span>
+      <h4>The AI is never allowed to change clinical state</h4>
+      <p>The core design rule: everything Pulse hears becomes <em>evidence</em>, never fact. A deterministic state machine — which contains no AI at all — is the only thing that ever advances the clinical state. When a team member states a completion out loud ("shock delivered"), that spoken confirmation is accepted and shown, with a 30-second undo; an order ("give 1 mg epinephrine") only waits as a pending card until the loop is closed. Echoes of the same shout can't inflate the shock count, and an off-protocol event raises an explicit deviation advisory. The whole pipeline is swept by 29 scripted resuscitation scenarios and locked by 443 automated tests.</p>
+      <img width="1200" height="800" class="scribe-shot" src="../pulse-confirmation.jpg" alt="Pulse showing a spoken medication order waiting as a pending confirmation card until the loop is closed" loading="lazy" />
+      <div class="stack">
+        <span class="chip">Deterministic clinical engine</span>
+        <span class="chip">Evidence → fusion → confirmation</span>
+        <span class="chip">FastAPI + Next.js</span>
+        <span class="chip">Swappable speech-to-text</span>
+        <span class="chip">443 tests · 29 scenarios</span>
+      </div>
+    </div>
+
+    <div class="builtby reveal">
+      <span class="ico">🩺</span>
+      <p>Designed and built by a <b>practicing cardiologist</b> — so the workflow follows real ACLS resuscitation, the closed-loop confirmation mirrors how a real team already talks, and the safety boundary (AI proposes, a deterministic engine decides) is the one a clinician would insist on. Built with <b>Codex and GPT-5.6</b> against a written safety constitution.</p>
+    </div>
+
+    <div class="case-cta reveal">
+      <a class="btn" href="https://youtu.be/Ou2HArr33Ag" target="_blank" rel="noopener">Watch the demo →</a>
+      <a class="btn ghost" href="https://github.com/drmohpioneer/pulse" target="_blank" rel="noopener">Read the code &amp; tests</a>
+    </div>
+    <div class="note reveal"><span class="dot">⏳</span> Runs locally from the public repo with no API keys required. A research prototype — unvalidated, and explicitly not for clinical use.</div>
+  </div>
+</section>
+<section class="case" id="drwhisper">
+  <div class="wrap">
+    <div class="case-hero reveal">
+      <button class="case-close" aria-label="Close case study">✕</button>
+      <div class="tagrow">
+        <span class="pill type">macOS app</span>
+        <span class="pill lab">The lab</span>
+      </div>
+      <h2>Dr Whisper — dictation that never touches the internet</h2>
+      <div class="ar">دكتور ويسبر — إملاء طبي من غير إنترنت خالص</div>
+      <p class="lead">Hold a key, speak, and clean text lands in whatever app you're in. The full speech model runs on the machine itself, so it works in a clinic basement with no signal — and nothing a doctor says about a patient ever leaves the computer.</p>
+    </div>
+
+    <div class="case-block reveal">
+      <span class="eyebrow">The product</span>
+      <h4>Press, speak, done</h4>
+      <img width="1600" height="685" class="scribe-shot" src="../drwhisper-app.jpg" alt="Dr Whisper — copper microphone app icon above the floating dictation pill with a live waveform" loading="lazy" />
+      <div class="feat">
+        <div class="f"><b><span class="ck">✓</span>100% offline</b><span>The speech model runs locally — airplane mode changes nothing.</span></div>
+        <div class="f"><b><span class="ck">✓</span>Knows the vocabulary</b><span>A custom dictionary teaches it drug names and clinic shorthand.</span></div>
+        <div class="f"><b><span class="ck">✓</span>Works wherever you type</b><span>Any app, hold-to-talk, text appears at the cursor.</span></div>
+        <div class="f"><b><span class="ck">✓</span>Installable by anyone</b><span>Packaged with a one-double-click installer and plain instructions.</span></div>
+      </div>
+      <div class="stack">
+        <span class="chip">whisper.cpp · large-v3-turbo</span>
+        <span class="chip">Native macOS</span>
+        <span class="chip">Built on open-source VoiceInk</span>
+        <span class="chip">Zero <span class="free">cloud</span></span>
+      </div>
+    </div>
+
+    <div class="builtby reveal">
+      <span class="ico">🩺</span>
+      <p>The privacy model isn't a feature, it's the premise: for medical dictation, <b>the only server you can fully trust is no server</b>. The same conviction drives Hakeem's on-machine de-identification pipeline above.</p>
+    </div>
+  </div>
+</section>
+<section class="case" id="studyhubs">
+  <div class="wrap">
+    <div class="case-hero reveal">
+      <button class="case-close" aria-label="Close case study">✕</button>
+      <div class="tagrow">
+        <span class="pill live">Live now</span>
+        <span class="pill type">Medical education</span>
+      </div>
+      <h2>EPS &amp; CHD Hubs — cardiology you can click through</h2>
+      <div class="ar">مراجعة تفاعلية لكهربية القلب والعيوب الخلقية</div>
+      <p class="lead">An MD module exam was days away, and the material — electrophysiology and congenital heart disease — is exactly the kind you cannot learn from static slides. So I built the textbook I needed: two interactive web hubs where every mechanism is a diagram you click and watch move. They stayed online, free, for every colleague sitting the same exam.</p>
+      <div class="case-cta">
+        <a class="btn" href="https://drmohpioneer.github.io/chd-revision/" target="_blank" rel="noopener">Open the CHD hub →</a>
+        <a class="btn ghost" href="https://drmohpioneer.github.io/eps-revision/" target="_blank" rel="noopener">Open the EPS hub →</a>
+      </div>
+    </div>
+
+    <div class="case-block reveal">
+      <span class="eyebrow">The problem</span>
+      <h4>Some medicine only makes sense in motion</h4>
+      <p>A re-entry circuit is a loop in time. A shunt is blood flowing the wrong way. Fetal circulation is a route. Slides and PDFs flatten exactly the thing that matters — direction, timing, flow — and then we wonder why these two modules are the ones everyone dreads.</p>
+    </div>
+
+    <div class="case-block reveal">
+      <span class="eyebrow">The solution</span>
+      <h4>Fifteen lessons where the physiology moves</h4>
+      <p>Click a tachycardia and watch where the impulse loops, then read the ECG it produces. Click a shunt level and watch the blood cross it. Every animation is drawn by hand in code, in the true anatomical view, and verified before publish.</p>
+      <img width="1600" height="1000" class="scribe-shot" src="../eps-hub.jpg" alt="EPS hub — SVT mechanisms lesson: a clickable re-entry circuit beside the ECG it produces" loading="lazy" />
+      <div class="feat">
+        <div class="f"><b><span class="ck">✓</span>15 interactive lessons</b><span>7 congenital + 8 electrophysiology, every mechanism animated inline.</span></div>
+        <div class="f"><b><span class="ck">✓</span>106-question mock exam</b><span>Built from real past-exam signal, with explanations.</span></div>
+        <div class="f"><b><span class="ck">✓</span>Anatomy-verified visuals</b><span>Every heart drawn in true anterior view and checked before going live.</span></div>
+        <div class="f"><b><span class="ck">✓</span>Study books &amp; mindmaps</b><span>Print-ready PDFs and landscape mindmaps generated from the same source.</span></div>
+      </div>
+      <img width="1600" height="1000" class="scribe-shot" src="../chd-hub.jpg" alt="CHD hub — fetal circulation lesson with clickable shunts and live oxygen saturations" loading="lazy" />
+      <div class="stack">
+        <span class="chip">Hand-built SVG animation</span>
+        <span class="chip">Zero frameworks</span>
+        <span class="chip">GitHub Pages</span>
+        <span class="chip">Free <span class="free">forever</span></span>
+      </div>
+    </div>
+
+    <div class="builtby reveal">
+      <span class="ico">🩺</span>
+      <p>Built by a <b>cardiologist in the middle of his own exam sprint</b> — which is the whole point. The fastest way to test a medical-education tool is to need it yourself, days before the exam it was built for.</p>
+    </div>
+
+    <div class="case-cta reveal">
+      <a class="btn" href="https://drmohpioneer.github.io/chd-revision/" target="_blank" rel="noopener">Try the CHD hub →</a>
+      <a class="btn ghost" href="https://drmohpioneer.github.io/eps-revision/" target="_blank" rel="noopener">Try the EPS hub →</a>
+    </div>
+  </div>
+</section>
+</div>
+<footer id="contact" class="rtl">
+<div class="wrap">
+<span class="eyebrow">تواصل</span>
+<h2>عندك حاجة في عيادتك بتاخد وقت الفريق؟</h2>
+<p>ابعتلي على الواتساب أو الإيميل. بنبدأ بمكالمة قصيرة، من غير التزام.</p>
+<div class="foot-links">
+<a class="btn wa" href="https://wa.me/201555998590" target="_blank" rel="noopener">واتساب: 01555998590</a>
+<a class="btn ghost" href="mailto:drmoh.pioneer@gmail.com">إيميل</a>
+<a class="btn ghost" href="https://www.linkedin.com/in/dr-mohamed-mostafa" target="_blank" rel="noopener">LinkedIn</a>
+</div>
+<div class="copyright">© 2026 د. محمد مصطفى · القاهرة · Dr. Mohamed Mostafa</div>
+</div>
+</footer>
+<a class="backtop" href="#" aria-label="Back to top">↑</a>
+
+<script>
+  const io=new IntersectionObserver((es)=>{
+    es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+  },{threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // ---- expandable case studies: one open at a time ----
+  const viewer=document.getElementById('case-viewer');
+  const CASES=[...viewer.querySelectorAll(':scope > section.case')];
+  const chips=[...document.querySelectorAll('.chipnav a')];
+  const chipFor={};chips.forEach(c=>chipFor[c.getAttribute('href').slice(1)]=c);
+  const isCase=id=>CASES.some(s=>s.id===id);
+  let openId=null;
+
+  function openCase(id,scroll=true){
+    if(!isCase(id))return false;
+    CASES.forEach(s=>s.classList.toggle('open',s.id===id));
+    chips.forEach(c=>c.classList.toggle('on',c===chipFor[id]));
+    viewer.classList.add('has-open');
+    openId=id;
+    const sec=document.getElementById(id);
+    sec.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+    if(scroll)requestAnimationFrame(()=>sec.scrollIntoView({behavior:'smooth',block:'start'}));
+    history.replaceState(null,'','#'+id);
+    return true;
+  }
+  function closeCase(){
+    if(!openId)return;
+    const id=openId;openId=null;
+    CASES.forEach(s=>s.classList.remove('open'));
+    chips.forEach(c=>c.classList.remove('on'));
+    viewer.classList.remove('has-open');
+    history.replaceState(null,'',location.pathname);
+    const go=document.querySelector(`.card a.go[href="#${id}"]`);
+    if(go)go.closest('.card').scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  document.querySelectorAll('.case-close').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();closeCase()}));
+  addEventListener('keydown',e=>{if(e.key==='Escape')closeCase()});
+
+  // any in-page link to a case id opens that case (cards, chips, hero CTA, cross-links)
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href^="#"]');
+    if(!a)return;
+    const id=a.getAttribute('href').slice(1);
+    if(isCase(id)){e.preventDefault();openCase(id)}
+  });
+  // whole card clickable
+  document.querySelectorAll('.card').forEach(c=>{
+    const go=c.querySelector('a.go[href^="#"]');
+    if(!go)return;
+    c.addEventListener('click',e=>{
+      if(e.target.closest('a'))return;
+      openCase(go.getAttribute('href').slice(1));
+    });
+  });
+  // deep links (e.g. shared #lajument) still work
+  const h0=location.hash.slice(1);
+  if(h0&&isCase(h0))openCase(h0);
+  addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(isCase(id))openCase(id)});
+
+  // back to top
+  const bt=document.querySelector('.backtop');
+  addEventListener('scroll',()=>{bt.classList.toggle('show',scrollY>900)},{passive:true});
+</script>
+</body>
+</html>
