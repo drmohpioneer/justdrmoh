@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>المساعد الذكي طارق — Cairo Heart Clinic</title>
 <meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F172A'/%3E%3Cpath d='M10 34h10l5-14 8 28 6-18 4 4h11' fill='none' stroke='%23EA580C' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <script>
 // Pick the language BEFORE first paint so there is no Arabic flash for an English visitor.
-// ?lang=en / ?lang=ar overrides; otherwise follow the browser. Anything non-Arabic gets English.
 (function(){
   var q = (location.search.match(/[?&]lang=(ar|en)/) || [])[1];
   var lang = q || ((navigator.language || "en").toLowerCase().indexOf("ar") === 0 ? "ar" : "en");
@@ -15,89 +15,78 @@
   h.className = lang;
   h.lang = lang;
   h.dir = lang === "ar" ? "rtl" : "ltr";
-  if (lang === "en") document.title = "Tarek, your clinic assistant — Cairo Heart Clinic";
+  if (lang === "en") document.title = "Tarek, AI Clinic Assistant — Dr. Mohamed Mostafa";
 })();
 </script>
 <style>
-  :root{ --navy:#0f2236; --navy2:#16314c; --copper:#c8814b; --copper-soft:#e0a673; --ink:#eaf1f8; --muted:#9fb3c8; }
+  :root{ --navy:#0F172A; --navy2:#162238; --copper:#C2410C; --copper-soft:#EA580C; --green:#16A34A; --green-soft:#22C55E; --ink:#F8FAFC; --muted:#94A3B8; }
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%}
+  html,body{min-height:100%}
   body{
     font-family:-apple-system,"Segoe UI",Tahoma,"Helvetica Neue",Arial,sans-serif;
-    background:radial-gradient(120% 120% at 50% 0%,var(--navy2) 0%,var(--navy) 60%);
-    color:var(--ink); min-height:100%;
-    display:flex; align-items:center; justify-content:center; text-align:center; padding:24px;
+    background:radial-gradient(120% 120% at 50% 0%,var(--navy2) 0%,var(--navy) 65%);
+    color:var(--ink); min-height:100vh;
+    display:flex; align-items:center; justify-content:center; text-align:center; padding:28px 20px;
   }
-  /* One copy deck per language; the <html> class decides which one is in the page. */
   html.ar [data-l="en"]{ display:none; }
   html.en [data-l="ar"]{ display:none; }
-  .card{ max-width:440px; width:100%; }
-  .logo{ font-size:13px; letter-spacing:2px; color:var(--copper-soft); margin-bottom:18px; text-transform:uppercase; }
-  h1{ font-size:26px; font-weight:800; margin-bottom:10px; }
-  h1 .dot{ color:var(--copper); }
-  p.sub{ color:var(--muted); font-size:15px; line-height:1.7; margin-bottom:28px; }
-  .ring{
-    width:64px;height:64px;margin:0 auto 26px;border-radius:50%;
-    border:4px solid rgba(200,129,75,.18); border-top-color:var(--copper);
-    animation:spin 1s linear infinite;
+  .card{
+    max-width:560px; width:100%;
+    background:rgba(10,14,26,0.85);
+    border:1px solid rgba(148,163,184,0.14);
+    border-top:2px solid var(--copper-soft);
+    border-radius:14px; padding:28px 24px;
+    box-shadow:0 14px 44px rgba(0,0,0,0.55);
   }
-  @keyframes spin{to{transform:rotate(360deg)}}
-  .bar{ height:6px;width:220px;max-width:80%;margin:0 auto 24px;background:rgba(255,255,255,.08);border-radius:6px;overflow:hidden;}
-  .bar i{ display:block;height:100%;width:35%;background:linear-gradient(90deg,var(--copper),var(--copper-soft));border-radius:6px;
-    animation:slide 1.6s ease-in-out infinite;}
-  @keyframes slide{0%{margin-right:-35%}100%{margin-right:100%}}
-  .btn{ display:none; margin:6px auto 0; padding:13px 26px; border-radius:12px; border:0;
-    background:var(--copper); color:#1a1208; font-weight:700; font-size:15px; cursor:pointer; text-decoration:none; }
-  .btn:hover{ background:var(--copper-soft); }
-  .note{ margin-top:30px; font-size:12.5px; color:var(--muted); line-height:1.7; border-top:1px solid rgba(255,255,255,.07); padding-top:18px; }
-  .note b{ color:var(--copper-soft); font-weight:700; }
+  .logo{ font-size:12px; font-weight:800; letter-spacing:2px; color:var(--copper-soft); margin-bottom:14px; text-transform:uppercase; }
+  h1{ font-size:25px; font-weight:800; margin-bottom:10px; line-height:1.3; }
+  h1 .dot{ color:var(--copper-soft); }
+  p.sub{ color:var(--muted); font-size:15px; line-height:1.75; margin-bottom:20px; }
+  .shot{
+    width:100%; height:auto; border-radius:10px;
+    border:1px solid rgba(148,163,184,0.16);
+    margin-bottom:22px; display:block;
+  }
+  .actions{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center;
+    padding:12px 22px; border-radius:10px; border:1px solid var(--copper-soft);
+    background:var(--copper); color:#fff; font-weight:700; font-size:14.5px;
+    text-decoration:none; transition:background .15s, transform .15s;
+  }
+  .btn:hover{ background:var(--copper-soft); transform:translateY(-1px); }
+  .btn.wa{ background:var(--green); border-color:var(--green-soft); }
+  .btn.wa:hover{ background:var(--green-soft); }
+  .btn.ghost{ background:transparent; color:var(--ink); border-color:rgba(234,88,12,0.5); }
+  .btn.ghost:hover{ background:rgba(234,88,12,0.12); }
+  .note{ margin-top:22px; font-size:12.5px; color:var(--muted); line-height:1.7; border-top:1px solid rgba(148,163,184,0.12); padding-top:16px; }
 </style>
 </head>
 <body>
   <div class="card">
-    <div class="logo">CAIRO HEART CLINIC</div>
-    <div class="ring"></div>
+    <div class="logo">DR. MOHAMED MOSTAFA · AI CLINIC ASSISTANT</div>
 
-    <h1 data-l="ar">بنحضّرلك المساعد طارق<span class="dot">.</span></h1>
-    <h1 data-l="en">Waking up Tarek, your clinic assistant<span class="dot">.</span></h1>
+    <h1 data-l="ar">المساعد الذكي طارق<span class="dot">.</span></h1>
+    <h1 data-l="en">Tarek — AI Clinic Assistant<span class="dot">.</span></h1>
 
-    <p class="sub" data-l="ar">أول زيارة بتاخد حوالي نص دقيقة — السيرفر بيقوم من وضع توفير الطاقة. هيفتح لوحده أول ما يجهز.</p>
-    <p class="sub" data-l="en">The first visit takes about 30 seconds while the server wakes from sleep. It opens by itself as soon as it is ready.</p>
+    <p class="sub" data-l="ar">مساعد عيادة بالعربي والإنجليزي يرد على المرضى ٢٤ ساعة، يوجّه حالات الطوارئ بأمان، ويحجز المواعيد مباشرة. تقدر تشوف تفاصيله كاملة أو تطلب تجربة مباشرة على واتساب.</p>
+    <p class="sub" data-l="en">A 24/7 bilingual AI front-desk that answers patients in Egyptian Arabic and English, flags red-flag symptoms safely, and books appointments automatically. View the full case study or request a live walkthrough on WhatsApp.</p>
 
-    <div class="bar"><i></i></div>
+    <img class="shot" width="1200" height="806" src="../tarek-chat.jpg" alt="Tarek AI clinic assistant interface preview" />
 
-    <a class="btn" id="go" href="https://cairo-heart-clinic-demo.onrender.com">
-      <span data-l="ar">افتح المساعد الآن</span>
-      <span data-l="en">Open the assistant now</span>
-    </a>
+    <div class="actions">
+      <a class="btn wa" href="https://wa.me/201555998590" target="_blank" rel="noopener">
+        <span data-l="ar">اطلب تجربة مباشرة على واتساب</span>
+        <span data-l="en">Request a live walkthrough on WhatsApp</span>
+      </a>
+      <a class="btn ghost" href="../#tarek">
+        <span data-l="ar">اقرأ دراسة الحالة كاملة</span>
+        <span data-l="en">Read the full case study</span>
+      </a>
+    </div>
 
-    <p class="note" data-l="ar">
-      نموذج تجريبي على استضافة مجانية — <b>بوت مشروعك بيشتغل فوري وبدون أي انتظار</b> على استضافة مخصصة، وقابل للتعديل أو الإزالة بالكامل.
-    </p>
-    <p class="note" data-l="en">
-      This is a demo on free hosting. <b>Your own bot runs instantly with no wait</b> on dedicated hosting, and every part of it is editable or removable.
-    </p>
+    <p class="note" data-l="ar">النسخة الفعلية لعيادتك بتتجهز على جدولكم وخدماتكم وعلى استضافة مخصصة وسريعة من مصر بدون أي انتظار.</p>
+    <p class="note" data-l="en">Your clinic's version is built around your own schedule and services on dedicated hosting for instant replies from Egypt and worldwide.</p>
   </div>
-
-<script>
-(function(){
-  var TAREK = "https://cairo-heart-clinic-demo.onrender.com";
-  var start = Date.now();
-  var redirected = false;
-  function go(){ if(redirected) return; redirected = true; window.location.replace(TAREK); }
-
-  // Wake Render with an image GET — the browser always sends it. Render HOLDS the
-  // request during cold-start and responds once the app is up; the root returns HTML
-  // (not an image) so onerror fires = app is warm -> redirect to an already-warm app.
-  var w = new Image();
-  w.onload = w.onerror = function(){ if(Date.now() - start > 5000) go(); };
-  w.src = TAREK + "/?wake=" + Date.now();
-
-  // Manual button after 8s (for impatient visitors / already-warm app).
-  setTimeout(function(){ document.getElementById("go").style.display = "inline-block"; }, 8000);
-  // Safety net: redirect by 50s regardless (Tarek warms in ~30-40s).
-  setTimeout(go, 50000);
-})();
-</script>
 </body>
 </html>
